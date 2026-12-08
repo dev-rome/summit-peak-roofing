@@ -27,12 +27,13 @@
   --color-ember: #f26a2e;        /* Accent. On white: large text/icons only (3.0:1) */
   --color-ember-strong: #c4501a; /* Accent text at small sizes on white (4.7:1) */
   --color-ember-soft: #fff1ea;   /* Tinted accent backgrounds */
+  --color-ember-deep: #a2400f;   /* Accent text on ember-soft (5.8:1) */
 
   /* ---- Color: neutrals ---- */
   --color-white: #ffffff;
   --color-paper: #f3f4f6;        /* Alternate section backgrounds */
   --color-line: #e5e7eb;         /* Borders, dividers */
-  --color-mute: #6b7280;         /* Secondary text (4.8:1 on white) */
+  --color-mute: #5f6672;         /* Secondary text (5.8:1 on white, 5.3:1 on paper) */
   --color-mute-soft: #a3a9b2;    /* Two-tone headline accent, large text only */
 
   /* ---- Color: on dark surfaces ---- */
@@ -437,6 +438,11 @@ address {
   height: 0.5rem;
   border-radius: 50%;
   background-color: var(--color-ember);
+}
+
+.eyebrow--solid {
+  border-color: transparent;
+  background-color: var(--color-white);
 }
 
 .eyebrow--on-dark {
@@ -1123,6 +1129,316 @@ address {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   7.3 Services
+   Three parts: intro, accordion, photo with a key stat.
+   - Accordion follows the heading > button pattern; script.js adds [hidden]
+     to closed panels (all panels show if JavaScript is off).
+   - The open service gets a dark card. The dark layer fades in with opacity.
+   - The photo column crossfades to the open service's slide.
+   Layout: stacked on mobile, intro above list + photo from 768px,
+   three columns from 1280px.
+   -------------------------------------------------------------------------- */
+
+.services {
+  margin-top: var(--space-section);
+}
+
+.services__inner {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.services__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.services__title {
+  margin-top: var(--space-5);
+}
+
+.services__lead {
+  max-width: 32rem;
+  margin-top: var(--space-4);
+  color: var(--color-mute);
+  font-size: var(--fs-lead);
+}
+
+/* ---- Accordion ---- */
+.services__list {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.service {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+/* Dark layer for the open card */
+.service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--color-ink);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.service:has([aria-expanded="true"]) {
+  color: var(--color-on-dark);
+}
+
+.service:has([aria-expanded="true"])::before {
+  opacity: 1;
+}
+
+.service__heading {
+  font-size: var(--fs-h3);
+}
+
+.service__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 4.5rem;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  border-radius: inherit;
+  text-align: left;
+  letter-spacing: inherit;
+}
+
+.service__trigger:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-md);
+}
+
+.service__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-ember-soft);
+  color: var(--color-ember-deep);
+}
+
+.service__icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.service__name {
+  flex: 1;
+}
+
+.service__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.service__toggle .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 2.2;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+[aria-expanded="true"] .service__icon,
+[aria-expanded="true"] .service__toggle {
+  background-color: var(--color-ember);
+  color: var(--color-ink); /* ink on ember: 6.1:1 */
+}
+
+/* Plus turns into a close (x) */
+[aria-expanded="true"] .service__toggle .icon {
+  transform: rotate(45deg);
+}
+
+.service__panel {
+  padding: 0 var(--space-5) var(--space-6);
+}
+
+.service__text {
+  color: var(--color-on-dark-mute);
+}
+
+/* Without JavaScript every panel is visible on a white card */
+.service:not(:has([aria-expanded="true"])) .service__text {
+  color: var(--color-mute);
+}
+
+.service__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--fs-xs);
+}
+
+.service__tags li {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  opacity: 0.85;
+}
+
+/* ---- Photo with key stat ---- */
+.services__media {
+  position: relative;
+  min-height: 24rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-line); /* shows while photos load */
+}
+
+.services__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden; /* also hides inactive slides from screen readers */
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s linear var(--dur-slow);
+}
+
+.services__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.services__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.services__stat {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: rgb(255 255 255 / 0.94);
+  color: var(--color-ink);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.services__stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-snug);
+}
+
+.services__stat-label {
+  display: block;
+  color: var(--color-mute);
+  font-size: var(--fs-xs);
+}
+
+.services__badge {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ember-soft);
+  color: var(--color-ember-deep);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---- Tablet: intro on top, list and photo side by side ---- */
+@media (min-width: 48em) {
+  .services__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-12) var(--space-6);
+  }
+
+  /* Heading on the left, button on the right */
+  .services__intro {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .services__media {
+    min-height: 100%;
+  }
+
+  .service__trigger {
+    padding-left: var(--space-6);
+  }
+
+  /* Line the panel text up with the service name */
+  .service__panel {
+    padding-left: calc(var(--space-6) + 2.75rem + var(--space-4));
+  }
+}
+
+/* ---- Wide desktop: three columns (below 80em the names would wrap) ---- */
+@media (min-width: 80em) {
+  .services__inner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .services__intro {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .services__media {
+    min-height: 30rem;
+  }
+}
+
+/* ---- Motion: panel content eases in when opened ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .service__panel:not([hidden]) {
+    animation: panel-in var(--dur-base) var(--ease-out);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

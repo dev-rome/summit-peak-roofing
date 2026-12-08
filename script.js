@@ -74,4 +74,47 @@ function initHeader() {
   });
 }
 
+/* --------------------------------------------------------------------------
+   Accordion (services)
+   - Heading > button pattern: aria-expanded on the button, [hidden] on the
+     panel. One panel open at a time; the open one can be closed again.
+   - Panels are visible in the HTML, so content is still readable if this
+     script never runs.
+   - Optional slides ([data-accordion-slide]) show the photo for the most
+     recently opened item.
+   -------------------------------------------------------------------------- */
+function initAccordions() {
+  document.querySelectorAll('[data-accordion]').forEach((accordion) => {
+    const triggers = [...accordion.querySelectorAll('[data-accordion-trigger]')];
+    const section = accordion.closest('section') || document;
+    const slides = [...section.querySelectorAll('[data-accordion-slide]')];
+
+    const showSlide = (key) => {
+      slides.forEach((slide) => {
+        slide.classList.toggle('is-active', slide.dataset.accordionSlide === key);
+      });
+    };
+
+    const setOpen = (trigger, open) => {
+      trigger.setAttribute('aria-expanded', String(open));
+      document.getElementById(trigger.getAttribute('aria-controls')).hidden = !open;
+    };
+
+    // Sync panels with the initial aria-expanded values
+    triggers.forEach((trigger) => {
+      setOpen(trigger, trigger.getAttribute('aria-expanded') === 'true');
+    });
+
+    accordion.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-accordion-trigger]');
+      if (!trigger) return;
+
+      const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
+      triggers.forEach((other) => setOpen(other, other === trigger && willOpen));
+      if (willOpen) showSlide(trigger.dataset.accordionTrigger);
+    });
+  });
+}
+
 initHeader();
+initAccordions();
