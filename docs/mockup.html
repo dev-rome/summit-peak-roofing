@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design mockup (reference only): Summit Peak Roofing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111418;--ink-2:#1D2229;--paper:#F3F4F6;--line:#E5E7EB;--mute:#6B7280;--ember:#F26A2E;--ember-soft:#FFF1EA;--sky:#E8F0F8;--r:28px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6}
+h1,h2,h3,.t{font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0}
+p{margin:0}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.w{max-width:1240px;margin:0 auto;padding:0 32px}
+.sec{padding:120px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--ember);display:block;margin-left:4px}
+.h2{font-size:clamp(40px,4.4vw,60px)}
+.lead{color:var(--mute);font-size:18px;margin-top:18px;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 24px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.15)}
+.btn .arr{width:40px;height:40px;border-radius:50%;background:var(--ember);color:#fff;display:grid;place-items:center}
+.btn-dark{background:var(--ink);color:#fff}.btn-light{background:#fff;color:var(--ink)}
+.btn-line{padding:14px 24px;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stars{color:#FFB020;letter-spacing:2px}
+.marq{display:flex;gap:40px;animation:m 30s linear infinite;width:max-content}
+@keyframes m{to{transform:translateX(-50%)}}
+.spin{animation:s 18s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px}
+.work{position:relative;border-radius:24px;overflow:hidden}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work:hover img{transform:scale(1.05)}
+.work figcaption{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:end;color:#fff}
+.work:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6))}
+.work figcaption{z-index:1}
+.acc{border-radius:20px;background:var(--paper);padding:22px 24px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:19px;font-family:'Inter Tight';letter-spacing:-.02em}
+.acc .pl{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.field{height:54px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;display:flex;align-items:center;padding:0 16px;color:var(--mute);font-weight:400}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></symbol>
+<symbol id="badge" viewBox="0 0 24 24"><path d="M9 3h6l1.5 3H19v4l2 2-2 2v4h-2.5L15 21H9l-1.5-3H5v-4l-2-2 2-2V6h2.5z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="repair" viewBox="0 0 24 24"><path d="M3 12 12 4l9 8"/><path d="M5.5 10v10h13V10"/><path d="m10 16 4-4m-1-1 1-1a1.5 1.5 0 0 1 2 2l-1 1"/></symbol>
+<symbol id="replace" viewBox="0 0 24 24"><path d="M3 13 12 5l9 8"/><path d="M7 12h10M8.5 15h7M10 18h4"/></symbol>
+<symbol id="inspect" viewBox="0 0 24 24"><path d="M3 12 11 5l8 7"/><path d="M5.5 10v9H11"/><circle cx="16" cy="16" r="3.5"/><path d="m18.5 18.5 2.5 2.5"/></symbol>
+<symbol id="storm" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.3-8 5.5 5.5 0 0 1 10.5 1.6A3.3 3.3 0 0 1 17.5 14"/><path d="m12 11-2.5 4.5H13L11 20"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M9 7H5v6h4v-2a4 4 0 0 1-4 4M19 7h-4v6h4v-2a4 4 0 0 1-4 4"/></symbol>
+</defs></svg>
+
+<!-- ============ HERO (framed, dusk house) ============ -->
+<section style="padding:14px">
+ <div style="position:relative;border-radius:32px;overflow:hidden;min-height:860px;color:#fff;display:flex;flex-direction:column">
+  <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=2200&q=85" alt="Modern home with a steep dark shingle roof at dusk" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,16,.82) 0%,rgba(10,12,16,.5) 45%,rgba(10,12,16,.05) 80%),linear-gradient(0deg,rgba(10,12,16,.55) 0%,transparent 35%)"></div>
+
+  <header style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:22px 26px">
+   <a href="#" style="display:flex;align-items:center;gap:10px"><svg width="38" height="30" viewBox="0 0 40 32"><path d="M2 28 16 8l7 10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="m17 28 11-17 10 17" fill="none" stroke="#F26A2E" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="t" style="font-size:21px">Summit Peak</span></a>
+   <nav style="display:flex;gap:6px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px">
+    <a style="padding:8px 18px;border-radius:999px;background:#fff;color:var(--ink);font-weight:500">Home</a><a style="padding:8px 18px">Services</a><a style="padding:8px 18px">Projects</a><a style="padding:8px 18px">Reviews</a><a style="padding:8px 18px">Contact</a>
+   </nav>
+   <a class="btn btn-light" href="#" style="padding:6px 6px 6px 18px;font-size:15px">(555) 123-4567 <span class="arr" style="width:34px;height:34px"><svg class="i" style="width:16px"><use href="#phone"/></svg></span></a>
+  </header>
+
+  <div style="position:relative;flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:end;padding:0 44px 44px;gap:40px">
+   <div style="align-self:center;padding-top:40px">
+    <span class="eyebrow" style="color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)"><i></i>Trusted Roofing in Denver Since 2008</span>
+    <h1 style="font-size:clamp(64px,7.6vw,118px);margin-top:26px">We build roofs<br>that <span style="color:var(--ember)">last.</span></h1>
+    <p style="font-size:20px;max-width:500px;margin-top:24px;color:rgba(255,255,255,.82)">Repairs, replacements and storm restoration from a local crew that shows up on time and backs every job with a 10-year warranty.</p>
+    <div style="display:flex;gap:14px;margin-top:36px;align-items:center">
+     <a class="btn btn-light" href="#">Get a Free Estimate <span class="arr"><svg class="i"><use href="#arrow"/></svg></span></a>
+     <a class="btn btn-line" href="#"><svg class="i"><use href="#phone"/></svg>Call Now</a>
+    </div>
+    <div style="display:flex;gap:26px;margin-top:44px;color:rgba(255,255,255,.88);font-size:15px">
+     <span style="display:flex;gap:8px;align-items:center"><svg class="i" style="color:var(--ember)"><use href="#shield"/></svg>Licensed &amp; Insured</span>
+     <span style="display:flex;gap:8px;align-items:center"><svg class="i" style="color:var(--ember)"><use href="#award"/></svg>15+ Years</span>
+     <span style="display:flex;gap:8px;align-items:center"><svg class="i" style="color:var(--ember)"><use href="#badge"/></svg>10-Year Warranty</span>
+    </div>
+   </div>
+
+   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:14px">
+    <div style="position:relative;width:132px;height:132px;margin-bottom:auto">
+     <svg class="spin" viewBox="0 0 132 132" style="position:absolute;inset:0"><defs><path id="c" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text fill="#fff" font-size="12.5" font-family="Inter" font-weight="600" letter-spacing="3.2"><textPath href="#c">FREE ROOF INSPECTION • SINCE 2008 •</textPath></text></svg>
+     <span style="position:absolute;inset:38px;border-radius:50%;background:var(--ember);display:grid;place-items:center"><svg class="i" style="width:26px;height:26px"><use href="#arrow"/></svg></span>
+    </div>
+    <div style="width:320px;background:rgba(255,255,255,.14);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:18px">
+     <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Next inspection slot</b><span style="font-size:12px;background:#22C55E;color:#04260F;border-radius:999px;padding:2px 9px;font-weight:600">Open</span></div>
+     <div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;color:var(--ink);border-radius:14px;padding:12px">
+      <span style="width:42px;height:42px;border-radius:12px;background:var(--ember-soft);color:var(--ember);display:grid;place-items:center"><svg class="i"><use href="#cal"/></svg></span>
+      <div style="flex:1"><b class="t" style="font-size:17px">Thu, Dec 10</b><div style="font-size:13px;color:var(--mute)">9:00 am · Free, 45 min</div></div>
+      <span style="width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center"><svg class="i" style="width:16px"><use href="#arrow"/></svg></span>
+     </div>
+    </div>
+    <div style="width:320px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:14px 18px">
+     <div style="display:flex">
+      <img src="https://images.unsplash.com/photo-1562337404-3044c84ac061?auto=format&fit=crop&w=96&h=96&q=70" alt="" width="38" height="38" style="border-radius:50%;border:2px solid #fff">
+      <img src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&w=96&h=96&q=70" alt="" width="38" height="38" style="border-radius:50%;border:2px solid #fff;margin-left:-10px">
+      <img src="https://images.unsplash.com/photo-1570840934347-4dc56c98b8ef?auto=format&fit=crop&w=96&h=96&q=70" alt="" width="38" height="38" style="border-radius:50%;border:2px solid #fff;margin-left:-10px">
+     </div>
+     <div><div><span class="stars">★★★★★</span> <b>4.9</b></div><div style="font-size:13px;color:rgba(255,255,255,.8)">380+ five-star reviews</div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div style="overflow:hidden;padding:30px 0;border-bottom:1px solid var(--line)">
+ <div class="marq t" style="font-size:42px;font-weight:600;color:var(--ink)">
+  <span>Roof Repair</span><span style="color:var(--ember)">✳</span><span style="color:#C9CDD3">Roof Replacement</span><span style="color:var(--ember)">✳</span><span>Inspections</span><span style="color:var(--ember)">✳</span><span style="color:#C9CDD3">Storm Damage</span><span style="color:var(--ember)">✳</span><span>Gutters</span><span style="color:var(--ember)">✳</span>
+  <span>Roof Repair</span><span style="color:var(--ember)">✳</span><span style="color:#C9CDD3">Roof Replacement</span><span style="color:var(--ember)">✳</span><span>Inspections</span><span style="color:var(--ember)">✳</span><span style="color:#C9CDD3">Storm Damage</span><span style="color:var(--ember)">✳</span><span>Gutters</span><span style="color:var(--ember)">✳</span>
+ </div>
+</div>
+
+<!-- ============ STATEMENT ============ -->
+<section style="padding:120px 0 40px">
+ <div class="w" style="text-align:center">
+  <span class="eyebrow"><i></i>Who we are</span>
+  <p class="t" style="font-size:clamp(30px,3.3vw,46px);line-height:1.2;max-width:1040px;margin:28px auto 0;font-weight:500">
+   Summit Peak delivers premium craftsmanship,
+   <img src="https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?auto=format&fit=crop&w=240&h=120&q=70" alt="" style="display:inline-block;width:110px;height:52px;border-radius:999px;object-fit:cover;vertical-align:middle">
+   <span style="color:#A3A9B2">fast repairs and full replacements</span>
+   <img src="https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&fit=crop&w=240&h=120&q=70" alt="" style="display:inline-block;width:110px;height:52px;border-radius:999px;object-fit:cover;vertical-align:middle">
+   <span style="color:#A3A9B2">built to stand up to</span> Colorado weather.
+  </p>
+ </div>
+</section>
+
+<!-- ============ ABOUT / WHY US ============ -->
+<section class="sec" style="padding-top:80px">
+ <div class="w" style="display:grid;grid-template-columns:1fr 1.05fr;gap:80px;align-items:center">
+  <div style="position:relative">
+   <div style="border-radius:50%;overflow:hidden;aspect-ratio:1;background:var(--sky)"><img src="https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?auto=format&fit=crop&w=1000&h=1000&q=80" alt="Two Summit Peak roofers installing shingles under a blue sky" style="width:100%;height:100%;object-fit:cover"></div>
+   <div class="card" style="position:absolute;top:40px;left:-10px;padding:12px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.1)">
+    <span style="width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-family:'Inter Tight';color:#4285F4">G</span>
+    <div><b style="font-size:14px">Google rating</b><div style="font-size:13px"><span class="stars">★★★★★</span> 4.9</div></div>
+   </div>
+   <div style="position:absolute;bottom:20px;right:10px;width:150px;height:150px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;border:8px solid #fff">
+    <div><div class="t" style="font-size:44px;color:var(--ember)">15+</div><div style="font-size:13px;margin-top:4px">Years of<br>experience</div></div>
+   </div>
+  </div>
+  <div>
+   <span class="eyebrow"><i></i>Why Summit Peak</span>
+   <h2 class="h2" style="margin-top:22px">Your partner for a roof that <span style="color:#A3A9B2">outlasts the storms.</span></h2>
+   <p class="lead">We've built our name one roof and one neighbor at a time. Here's what every Summit Peak project includes.</p>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:34px">
+    <div style="display:flex;gap:12px"><span style="width:28px;height:28px;border-radius:50%;background:var(--ember);color:#fff;display:grid;place-items:center;flex:none"><svg class="i" style="width:15px;stroke-width:2.6"><use href="#check"/></svg></span><div><b>Upfront pricing</b><p style="color:var(--mute);font-size:15px">Your written estimate is your final price.</p></div></div>
+    <div style="display:flex;gap:12px"><span style="width:28px;height:28px;border-radius:50%;background:var(--ember);color:#fff;display:grid;place-items:center;flex:none"><svg class="i" style="width:15px;stroke-width:2.6"><use href="#check"/></svg></span><div><b>Our own crews</b><p style="color:var(--mute);font-size:15px">Trained employees, never day-hire subs.</p></div></div>
+    <div style="display:flex;gap:12px"><span style="width:28px;height:28px;border-radius:50%;background:var(--ember);color:#fff;display:grid;place-items:center;flex:none"><svg class="i" style="width:15px;stroke-width:2.6"><use href="#check"/></svg></span><div><b>Spotless cleanup</b><p style="color:var(--mute);font-size:15px">Magnetic sweep for every stray nail.</p></div></div>
+    <div style="display:flex;gap:12px"><span style="width:28px;height:28px;border-radius:50%;background:var(--ember);color:#fff;display:grid;place-items:center;flex:none"><svg class="i" style="width:15px;stroke-width:2.6"><use href="#check"/></svg></span><div><b>10-year warranty</b><p style="color:var(--mute);font-size:15px">Workmanship coverage, in writing.</p></div></div>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;padding-top:30px;border-top:1px solid var(--line)">
+    <div><div class="t" style="font-size:48px">1,200<span style="color:var(--ember)">+</span></div><div style="color:var(--mute)">Roofs completed</div></div>
+    <div><div class="t" style="font-size:48px">4.9<span style="color:var(--ember)">★</span></div><div style="color:var(--mute)">Average rating</div></div>
+    <div><div class="t" style="font-size:48px">48<span style="color:var(--ember);font-size:28px">hr</span></div><div style="color:var(--mute)">Inspection booking</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SERVICES (accordion + photo) ============ -->
+<section class="sec" style="background:var(--paper);border-radius:40px;margin:0 14px">
+ <div class="w" style="display:grid;grid-template-columns:.85fr 1.1fr 1fr;gap:28px;align-items:stretch">
+  <div style="display:flex;flex-direction:column;justify-content:space-between">
+   <div><span class="eyebrow" style="background:#fff"><i></i>Our services</span><h2 class="h2" style="margin-top:22px">Every roof job, done right.</h2><p class="lead">One crew, one standard and a clear written quote before any work begins.</p></div>
+   <a class="btn btn-dark" href="#" style="align-self:flex-start;margin-top:30px">Get a Free Estimate <span class="arr"><svg class="i"><use href="#arrow"/></svg></span></a>
+  </div>
+  <div style="display:grid;gap:12px;align-content:start">
+   <div style="background:var(--ink);color:#fff;border-radius:22px;padding:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:14px;align-items:center"><span style="width:46px;height:46px;border-radius:14px;background:var(--ember);display:grid;place-items:center"><svg class="i" style="width:24px;height:24px"><use href="#repair"/></svg></span><b class="t" style="font-size:22px">Roof Repair</b></span><span style="width:34px;height:34px;border-radius:50%;background:var(--ember);display:grid;place-items:center"><svg class="i" style="width:16px"><use href="#arrow"/></svg></span></div>
+    <p style="color:rgba(255,255,255,.72);margin-top:16px;font-size:15.5px">Leaks, missing shingles and worn flashing. We find the real cause and fix it right the first time, usually within the week.</p>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;font-size:13px"><span style="border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px">Leak detection</span><span style="border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px">Flashing</span><span style="border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px">Shingle repair</span></div>
+   </div>
+   <div class="acc" style="background:#fff"><span style="display:flex;gap:14px;align-items:center"><svg class="i" style="width:24px;height:24px;color:var(--ember)"><use href="#replace"/></svg>Roof Replacement</span><span class="pl" style="background:var(--paper)"><svg class="i" style="width:16px"><use href="#plus"/></svg></span></div>
+   <div class="acc" style="background:#fff"><span style="display:flex;gap:14px;align-items:center"><svg class="i" style="width:24px;height:24px;color:var(--ember)"><use href="#inspect"/></svg>Roof Inspections</span><span class="pl" style="background:var(--paper)"><svg class="i" style="width:16px"><use href="#plus"/></svg></span></div>
+   <div class="acc" style="background:#fff"><span style="display:flex;gap:14px;align-items:center"><svg class="i" style="width:24px;height:24px;color:var(--ember)"><use href="#storm"/></svg>Storm Damage</span><span class="pl" style="background:var(--paper)"><svg class="i" style="width:16px"><use href="#plus"/></svg></span></div>
+  </div>
+  <div style="position:relative;border-radius:26px;overflow:hidden;min-height:480px">
+   <img src="https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?auto=format&fit=crop&w=800&h=1000&q=80" alt="Roofer repairing a tile roof" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+   <div style="position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><div><b class="t" style="font-size:24px">3–5 days</b><div style="font-size:13px;color:var(--mute)">Typical repair turnaround</div></div><span style="font-size:13px;background:var(--ember-soft);color:#A2400F;border-radius:999px;padding:4px 12px;font-weight:600">Most common</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="sec">
+ <div class="w">
+  <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:44px"><div><span class="eyebrow"><i></i>Recent projects</span><h2 class="h2" style="margin-top:22px">Our work speaks <span style="color:#A3A9B2">for itself.</span></h2></div><a class="btn btn-dark" href="#">View All Projects <span class="arr"><svg class="i"><use href="#arrow"/></svg></span></a></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px">
+   <figure class="work" style="grid-column:span 2;grid-row:span 2;margin:0"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&h=1040&q=80" alt="Gray farmhouse with a new charcoal shingle roof"><figcaption><div><b class="t" style="font-size:26px">Full Replacement</b><div style="opacity:.85">Aurora, CO · 2026</div></div><span style="width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center"><svg class="i"><use href="#arrow"/></svg></span></figcaption></figure>
+   <figure class="work" style="grid-column:span 2;margin:0"><img src="https://images.unsplash.com/photo-1673645652590-9d21295bf4ac?auto=format&fit=crop&w=1200&h=520&q=80" alt="Close up of a new black metal tile roof"><figcaption><div><b class="t" style="font-size:20px">Metal Tile Roof</b><div style="opacity:.85;font-size:14px">Golden, CO</div></div></figcaption></figure>
+   <figure class="work" style="margin:0"><img src="https://images.unsplash.com/photo-1590365876016-da05ac533e83?auto=format&fit=crop&w=600&h=520&q=80" alt="Shingle roof with a gable vent"><figcaption><div><b class="t" style="font-size:18px">Storm Restoration</b><div style="opacity:.85;font-size:14px">Lakewood, CO</div></div></figcaption></figure>
+   <figure class="work" style="margin:0"><img src="https://images.unsplash.com/photo-1605450099279-533bd3ce379a?auto=format&fit=crop&w=600&h=520&q=80" alt="New clay tile roof close up"><figcaption><div><b class="t" style="font-size:18px">Clay Tile Re-Roof</b><div style="opacity:.85;font-size:14px">Parker, CO</div></div></figcaption></figure>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;height:300px">
+   <figure class="work" style="margin:0"><img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1000&h=600&q=80" alt="Gray home with stone chimney and new roof"><figcaption><div><b class="t" style="font-size:20px">Roof Replacement</b><div style="opacity:.85;font-size:14px">Littleton, CO</div></div></figcaption></figure>
+   <figure class="work" style="margin:0"><img src="https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=1000&h=600&q=80" alt="Roofer fixing a leak on a shingle roof"><figcaption><div><b class="t" style="font-size:20px">Leak Repair &amp; Flashing</b><div style="opacity:.85;font-size:14px">Arvada, CO</div></div></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="sec" style="background:var(--ink);color:#fff;border-radius:40px;margin:0 14px">
+ <div class="w">
+  <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:56px"><div><span class="eyebrow" style="color:#fff;border-color:rgba(255,255,255,.2)"><i></i>How it works</span><h2 class="h2" style="margin-top:22px">Four steps to a <span style="color:var(--ember)">better roof.</span></h2></div><p style="color:rgba(255,255,255,.6);max-width:360px">No pressure, no surprises. Most homeowners go from first call to finished roof in under two weeks.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+   <div style="background:var(--ink-2);border-radius:24px;padding:28px;border:1px solid rgba(255,255,255,.08)"><div class="t" style="font-size:64px;color:transparent;-webkit-text-stroke:1.5px var(--ember)">01</div><h3 style="font-size:24px;margin-top:30px">Free Inspection</h3><p style="color:rgba(255,255,255,.6);margin-top:10px;font-size:15px">We climb up, take photos and walk you through what we find.</p></div>
+   <div style="background:var(--ink-2);border-radius:24px;padding:28px;border:1px solid rgba(255,255,255,.08)"><div class="t" style="font-size:64px;color:transparent;-webkit-text-stroke:1.5px var(--ember)">02</div><h3 style="font-size:24px;margin-top:30px">Clear Estimate</h3><p style="color:rgba(255,255,255,.6);margin-top:10px;font-size:15px">A written, line-by-line quote within 24 hours.</p></div>
+   <div style="background:var(--ink-2);border-radius:24px;padding:28px;border:1px solid rgba(255,255,255,.08)"><div class="t" style="font-size:64px;color:transparent;-webkit-text-stroke:1.5px var(--ember)">03</div><h3 style="font-size:24px;margin-top:30px">Installation</h3><p style="color:rgba(255,255,255,.6);margin-top:10px;font-size:15px">Our crew protects your property and finishes most roofs in 1–2 days.</p></div>
+   <div style="background:var(--ember);border-radius:24px;padding:28px;color:#1A0A02"><div class="t" style="font-size:64px">04</div><h3 style="font-size:24px;margin-top:30px">Final Walkthrough</h3><p style="margin-top:10px;font-size:15px">We check every detail and hand you your warranty in writing.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="sec">
+ <div class="w">
+  <div style="text-align:center;margin-bottom:56px"><span class="eyebrow"><i></i>Real stories</span><h2 class="h2" style="margin-top:22px">Neighbors who'd hire us again.</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;align-items:stretch">
+   <div style="display:grid;gap:18px">
+    <article class="card" style="padding:28px"><span class="stars">★★★★★</span><p style="margin:14px 0 22px;font-size:16.5px">"Hail shredded our roof in June. They met the adjuster, got the claim approved and had a new roof on in two days."</p><div style="display:flex;gap:12px;align-items:center"><img src="https://images.unsplash.com/photo-1562337404-3044c84ac061?auto=format&fit=crop&w=100&h=100&q=75" alt="Megan R." width="46" height="46" style="border-radius:50%"><div><b>Megan R.</b><div style="color:var(--mute);font-size:14px">Littleton, CO</div></div></div></article>
+    <div class="card" style="padding:24px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border:0"><div><div class="t" style="font-size:44px">98%</div><div style="color:var(--mute);font-size:14px">Would recommend us</div></div><div><div class="t" style="font-size:44px">380+</div><div style="color:var(--mute);font-size:14px">Five-star reviews</div></div></div>
+   </div>
+   <article style="position:relative;border-radius:28px;overflow:hidden;min-height:520px;color:#fff">
+    <img src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&w=800&h=1040&q=80" alt="David K., Summit Peak customer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,12,16,.88))"></div>
+    <div style="position:absolute;left:28px;right:28px;bottom:28px"><svg class="i" style="width:34px;height:34px;color:var(--ember)"><use href="#quote"/></svg><p class="t" style="font-size:24px;line-height:1.3;font-weight:500;margin-top:10px">"Three companies quoted us. Summit Peak was the only one that climbed up and showed us what actually needed fixing. Fair price, zero pressure."</p><div style="margin-top:18px"><b>David K.</b> <span style="opacity:.75">· Aurora, CO</span> <span class="stars" style="margin-left:6px">★★★★★</span></div></div>
+   </article>
+   <div style="display:grid;gap:18px">
+    <div class="card" style="padding:24px;background:var(--ember-soft);border:0;display:flex;gap:14px;align-items:center"><span style="width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-family:'Inter Tight';font-size:22px;color:#4285F4">G</span><div><div class="t" style="font-size:30px">4.9 <span class="stars" style="font-size:18px">★★★★★</span></div><div style="color:var(--mute);font-size:14px">Average Google rating</div></div></div>
+    <article class="card" style="padding:28px"><span class="stars">★★★★★</span><p style="margin:14px 0 22px;font-size:16.5px">"We had a leak nobody could find for two years. Their crew traced it in under an hour. Honest people who do excellent work."</p><div style="display:flex;gap:12px;align-items:center"><img src="https://images.unsplash.com/photo-1570840934347-4dc56c98b8ef?auto=format&fit=crop&w=100&h=100&q=75" alt="Priya S." width="46" height="46" style="border-radius:50%"><div><b>Priya S.</b><div style="color:var(--mute);font-size:14px">Lakewood, CO</div></div></div></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SERVICE AREAS ============ -->
+<section style="padding:0 0 120px">
+ <div class="w" style="display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center">
+  <div><span class="eyebrow"><i></i>Service areas</span><h2 class="h2" style="margin-top:22px">Proudly roofing the <span style="color:#A3A9B2">Denver metro.</span></h2><p class="lead">Based in Denver and on call across the Front Range. Most homes get an inspection within 48 hours, and storm emergencies are tarped the same day.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+   <span class="card" style="padding:18px 16px;display:flex;gap:8px;align-items:center;font-weight:500"><svg class="i" style="color:var(--ember)"><use href="#pin"/></svg>Aurora</span>
+   <span class="card" style="padding:18px 16px;display:flex;gap:8px;align-items:center;font-weight:500"><svg class="i" style="color:var(--ember)"><use href="#pin"/></svg>Lakewood</span>
+   <span class="card" style="padding:18px 16px;display:flex;gap:8px;align-items:center;font-weight:500"><svg class="i" style="color:var(--ember)"><use href="#pin"/></svg>Littleton</span>
+   <span class="card" style="padding:18px 16px;display:flex;gap:8px;align-items:center;font-weight:500"><svg class="i" style="color:var(--ember)"><use href="#pin"/></svg>Arvada</span>
+   <span class="card" style="padding:18px 16px;display:flex;gap:8px;align-items:center;font-weight:500"><svg class="i" style="color:var(--ember)"><use href="#pin"/></svg>Englewood</span>
+   <span class="card" style="padding:18px 16px;display:flex;gap:8px;align-items:center;font-weight:500"><svg class="i" style="color:var(--ember)"><use href="#pin"/></svg>Centennial</span>
+   <span class="card" style="padding:18px 16px;display:flex;gap:8px;align-items:center;font-weight:500"><svg class="i" style="color:var(--ember)"><use href="#pin"/></svg>Golden</span>
+   <span class="card" style="padding:18px 16px;display:flex;gap:8px;align-items:center;font-weight:500"><svg class="i" style="color:var(--ember)"><use href="#pin"/></svg>Parker</span>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section style="padding:0 14px">
+ <div style="position:relative;border-radius:40px;overflow:hidden;color:#fff;padding:110px 72px">
+  <img src="https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=2200&h=900&q=80" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,16,.88),rgba(10,12,16,.45))"></div>
+  <div style="position:relative;max-width:640px">
+   <h2 style="font-size:clamp(44px,5vw,72px)">Need a roof inspection? <span style="color:var(--ember)">Get your free estimate today.</span></h2>
+   <p style="font-size:19px;color:rgba(255,255,255,.8);margin-top:20px">No cost, no obligation. Just honest answers about your roof.</p>
+   <div style="display:flex;align-items:center;background:#fff;border-radius:999px;padding:7px 7px 7px 24px;margin-top:34px;max-width:520px;color:var(--mute)"><svg class="i" style="margin-right:10px"><use href="#phone"/></svg><span style="flex:1">Your phone number</span><a class="btn btn-dark" href="#" style="padding:6px 6px 6px 20px">Book Inspection <span class="arr" style="width:36px;height:36px"><svg class="i" style="width:18px"><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec">
+ <div class="w" style="display:grid;grid-template-columns:.9fr 1.1fr;gap:60px">
+  <div>
+   <span class="eyebrow"><i></i>Contact us</span><h2 class="h2" style="margin-top:22px">Let's talk about <span style="color:#A3A9B2">your roof.</span></h2>
+   <p class="lead">Tell us a little about your home and we'll reach out within one business day.</p>
+   <div style="display:grid;gap:12px;margin-top:36px">
+    <a class="card" href="#" style="padding:18px 20px;display:flex;gap:14px;align-items:center"><span style="width:48px;height:48px;border-radius:14px;background:var(--ember-soft);color:var(--ember);display:grid;place-items:center"><svg class="i"><use href="#phone"/></svg></span><div><div style="color:var(--mute);font-size:14px">Call or text</div><b class="t" style="font-size:20px">(555) 123-4567</b></div></a>
+    <a class="card" href="#" style="padding:18px 20px;display:flex;gap:14px;align-items:center"><span style="width:48px;height:48px;border-radius:14px;background:var(--ember-soft);color:var(--ember);display:grid;place-items:center"><svg class="i"><use href="#mail"/></svg></span><div><div style="color:var(--mute);font-size:14px">Email</div><b class="t" style="font-size:20px">info@summitpeakroofing.com</b></div></a>
+    <div class="card" style="padding:20px 22px"><b style="display:flex;gap:8px;align-items:center"><svg class="i" style="color:var(--ember)"><use href="#clock"/></svg>Business hours</b>
+     <div style="display:flex;justify-content:space-between;margin-top:12px;color:var(--mute)"><span>Monday – Friday</span><span style="color:var(--ink)">7:00 am – 6:00 pm</span></div>
+     <div style="display:flex;justify-content:space-between;margin-top:4px;color:var(--mute)"><span>Saturday</span><span style="color:var(--ink)">8:00 am – 2:00 pm</span></div>
+     <div style="display:flex;justify-content:space-between;margin-top:4px;color:var(--mute)"><span>Sunday</span><span>Closed</span></div></div>
+   </div>
+  </div>
+  <div style="background:var(--paper);border-radius:32px;padding:44px">
+   <h3 style="font-size:32px">Request a free quote</h3>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;font-size:14px;font-weight:500">
+    <label>Full name<div class="field" style="background:#fff">Jane Smith</div></label>
+    <label>Phone<div class="field" style="background:#fff">(555) 000-0000</div></label>
+    <label>Email<div class="field" style="background:#fff">you@email.com</div></label>
+    <label>Service<div class="field" style="background:#fff;justify-content:space-between">Select a service <span>▾</span></div></label>
+    <label style="grid-column:span 2">Property address<div class="field" style="background:#fff">Street, city, ZIP</div></label>
+    <label style="grid-column:span 2">Message<div class="field" style="background:#fff;height:120px;align-items:flex-start;padding-top:14px">Tell us about your roof…</div></label>
+   </div>
+   <a class="btn btn-dark" href="#" style="margin-top:26px;width:100%;justify-content:space-between">Send My Request <span class="arr"><svg class="i"><use href="#arrow"/></svg></span></a>
+  </div>
+ </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="background:var(--ink);color:rgba(255,255,255,.65);margin:0 14px 14px;border-radius:40px;padding:80px 0 30px;overflow:hidden">
+ <div class="w" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px">
+  <div><a href="#" style="display:flex;align-items:center;gap:10px;color:#fff"><svg width="38" height="30" viewBox="0 0 40 32"><path d="M2 28 16 8l7 10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="m17 28 11-17 10 17" fill="none" stroke="#F26A2E" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="t" style="font-size:21px">Summit Peak Roofing</span></a><p style="margin-top:16px;max-width:300px">Trusted roofing in Denver since 2008. Licensed, insured and backed by a 10-year warranty.</p></div>
+  <div><b style="color:#fff">Quick links</b><p style="margin-top:12px;line-height:2.1">Services<br>Projects<br>Reviews<br>Contact</p></div>
+  <div><b style="color:#fff">Contact</b><p style="margin-top:12px;line-height:2.1">(555) 123-4567<br>info@summitpeakroofing.com<br>Denver, CO</p></div>
+  <div><b style="color:#fff">Hours</b><p style="margin-top:12px;line-height:2.1">Mon–Fri 7–6<br>Sat 8–2<br>Sun closed</p></div>
+ </div>
+ <div class="t" style="font-size:clamp(80px,13.5vw,200px);color:#fff;text-align:center;margin-top:60px;line-height:.85;letter-spacing:-.05em;opacity:.08">SUMMIT PEAK</div>
+ <p class="w" style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px;margin-top:20px;font-size:14px">© 2026 Summit Peak Roofing. Sample website.</p>
+</footer>
+</body></html>
