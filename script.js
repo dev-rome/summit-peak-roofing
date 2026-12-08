@@ -5,3 +5,73 @@
    ========================================================================== */
 
 'use strict';
+
+/* --------------------------------------------------------------------------
+   Header: scrolled state and mobile menu
+   - Adds .is-scrolled once the page scrolls past a small threshold
+   - Hamburger toggles a full-screen menu below the desktop breakpoint
+   - Open menu: aria-expanded, page scroll lock, background made inert
+     (keeps keyboard focus inside the header), Esc to close
+   -------------------------------------------------------------------------- */
+function initHeader() {
+  const header = document.querySelector('[data-header]');
+  if (!header) return;
+
+  const toggle = header.querySelector('[data-nav-toggle]');
+  const menu = header.querySelector('[data-nav-menu]');
+  const label = header.querySelector('[data-nav-label]');
+  const desktop = window.matchMedia('(min-width: 64em)');
+  const SCROLL_THRESHOLD = 24;
+
+  // Scrolled state, throttled to one update per animation frame
+  let ticking = false;
+  const updateScrolled = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > SCROLL_THRESHOLD);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateScrolled);
+    }
+  }, { passive: true });
+  updateScrolled();
+
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+  const setMenu = (open, { restoreFocus = true } = {}) => {
+    header.classList.toggle('is-menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close menu' : 'Open menu';
+    document.documentElement.classList.toggle('has-menu-open', open);
+
+    // Everything outside the header is unreachable while the menu is open
+    document.querySelectorAll('body > :not(.site-header, script)').forEach((el) => {
+      el.inert = open;
+    });
+
+    if (open) {
+      menu.querySelector('a').focus();
+    } else if (restoreFocus) {
+      toggle.focus();
+    }
+  };
+
+  toggle.addEventListener('click', () => setMenu(!isOpen()));
+
+  // Close after choosing a link (the browser then scrolls to the section)
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a') && isOpen()) setMenu(false, { restoreFocus: false });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) setMenu(false);
+  });
+
+  // Growing to desktop width closes the mobile menu
+  desktop.addEventListener('change', (event) => {
+    if (event.matches && isOpen()) setMenu(false, { restoreFocus: false });
+  });
+}
+
+initHeader();

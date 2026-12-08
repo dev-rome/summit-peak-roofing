@@ -49,7 +49,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 ## Build plan
 
 - [x] Project setup
-- [ ] Design tokens and base styles
+- [x] Design tokens and base styles
 - [ ] Header and navigation
 - [ ] Hero
 - [ ] Services
