@@ -598,6 +598,36 @@
       </div>
     </section>
 
+    <!-- ============ Call to action ============ -->
+    <section class="section section--framed cta" aria-labelledby="cta-title">
+      <img class="cta__image"
+           src="https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=1600&q=70"
+           srcset="https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=800&q=70 800w,
+                   https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=1200&q=70 1200w,
+                   https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=1600&q=70 1600w,
+                   https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=2200&q=70 2200w"
+           sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+      <div class="container">
+        <div class="cta__content">
+          <h2 class="cta__title" id="cta-title">Need a roof inspection? <span class="cta__title-accent">Get your free estimate today.</span></h2>
+          <p class="cta__lead">No cost, no obligation. Leave your number and we'll call you back within one business day.</p>
+
+          <form class="cta__form" action="#" method="post" novalidate data-callback>
+            <div class="cta__field">
+              <svg class="icon cta__field-icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg>
+              <label class="sr-only" for="cta-phone">Your phone number</label>
+              <input class="cta__input" id="cta-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone number" required aria-describedby="cta-message" data-callback-input>
+            </div>
+            <button class="btn btn--dark cta__submit" type="submit">
+              Book inspection
+              <span class="btn__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></span>
+            </button>
+          </form>
+          <p class="cta__message" id="cta-message" role="status" data-callback-message></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Remaining sections are added feature by feature. See README build plan. -->
   </main>
 </body>

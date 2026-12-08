@@ -44,6 +44,7 @@
   /* ---- Color: feedback ---- */
   --color-success: #15803d;
   --color-error: #b91c1c;        /* Form errors (6.5:1 on white) */
+  --color-error-on-dark: #fca5a5; /* Form errors on dark/photo surfaces (9.6:1 on ink) */
   --color-star: #ffb020;         /* Rating stars (decorative) */
 
   /* ---- Color: roles ---- */
@@ -2247,6 +2248,163 @@ address {
   }
 }
 
+
+/* --------------------------------------------------------------------------
+   7.9 Call to action
+   Full-width photo banner with a dark fade, headline and a phone number
+   callback form. The photo and fade sit behind the content (isolation
+   keeps their negative z-index inside the section).
+   Layout: the form is a white card with the field above the button on
+   small phones, and one white pill from 576px. The fade is even up to
+   1280px, where the text spans most of the banner, and runs left to
+   right on wider screens, where the text stays on the dark side.
+   -------------------------------------------------------------------------- */
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 2.9rem + 6.8vw, 9rem); /* 72 -> 144 */
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.cta__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(10 12 16 / 0.86), rgb(10 12 16 / 0.76));
+}
+
+.cta__content {
+  max-width: 40rem;
+}
+
+.cta__title {
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4.5rem); /* 36 -> 72 */
+}
+
+.cta__title-accent {
+  color: var(--color-ember);
+}
+
+.cta__lead {
+  max-width: 32rem;
+  margin-top: var(--space-5);
+  font-size: var(--fs-lead);
+  color: var(--color-on-dark-mute);
+}
+
+/* ---- Callback form ---- */
+.cta__form {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 33rem;
+  margin-top: var(--space-8);
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.cta__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline: var(--space-4) var(--space-2);
+  color: var(--color-mute);
+}
+
+.cta__field-icon {
+  flex-shrink: 0;
+}
+
+.cta__input {
+  flex: 1;
+  min-width: 0;
+  height: 3.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.cta__input::placeholder {
+  color: var(--color-mute);
+  opacity: 1;
+}
+
+/* The ring goes around the whole white form, not the bare input */
+.cta__input:focus-visible {
+  outline: none;
+}
+
+.cta__form:has(.cta__input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.cta__form:has(.cta__input[aria-invalid="true"]) {
+  outline: 3px solid var(--color-error-on-dark);
+  outline-offset: 3px;
+}
+
+.cta__submit {
+  min-height: 3.25rem;
+}
+
+/* Status line under the form: error or thank-you. Space is reserved so
+   the layout doesn't jump when a message appears. */
+.cta__message {
+  min-height: calc(var(--lh-body) * 1em);
+  margin-top: var(--space-4);
+  font-weight: var(--fw-medium);
+}
+
+.cta__message.is-error {
+  color: var(--color-error-on-dark);
+}
+
+.cta__message.is-success {
+  color: var(--color-on-dark);
+}
+
+@media (min-width: 36em) {
+  .cta__form {
+    display: flex;
+    align-items: center;
+    padding-left: var(--space-5);
+    border-radius: var(--radius-pill);
+  }
+
+  .cta__field {
+    flex: 1;
+    padding-inline: 0;
+  }
+
+  .cta__input {
+    height: 3rem;
+  }
+
+  .cta__submit {
+    min-height: 3rem;
+  }
+}
+
+@media (min-width: 80em) {
+  .cta::before {
+    background: linear-gradient(90deg, rgb(10 12 16 / 0.9) 0%, rgb(10 12 16 / 0.82) 50%, rgb(10 12 16 / 0.4) 100%);
+  }
+}
 
 /* ==========================================================================
    8. Reduced motion
