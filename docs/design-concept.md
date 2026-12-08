@@ -2,6 +2,14 @@
 
 The approved visual reference is [mockup.html](mockup.html). Open it in a browser at desktop width.
 
+## Location
+
+The business is based in **Tampa, FL** (changed from Denver to match the Florida-style hero photo).
+The mockup still shows Colorado towns and hail copy; use the Tampa Bay details below when building sections.
+
+- Service areas: Tampa, St. Petersburg, Clearwater, Brandon, Riverview, Wesley Chapel, Lutz, Largo
+- Weather angle: hurricanes, tropical storms, wind uplift and heavy summer rain (not hail and snow)
+
 ## Look and feel
 
 Clean, airy and premium. Mostly white and soft gray, a near-black for contrast, and one warm orange accent.
