@@ -55,7 +55,7 @@ All tokens (color, type, spacing, radii, shadows, motion, layers) are defined at
 | Token | Hex | Use |
 |---|---|---|
 | `--color-ember-strong` | `#C4501A` | Accent-colored text at small sizes on white (4.7:1) |
-| `--color-mute-soft` | `#A3A9B2` | Gray half of two-tone headlines, large text only |
+| `--color-mute-soft` | `#878E99` | Gray half of two-tone headlines, large text only (3.3:1). Darkened from #A3A9B2, which was 2.4:1 |
 | `--color-ember-deep` | `#A2400F` | Accent text on ember-soft badges (5.8:1) |
 | `--color-error` | `#B91C1C` | Form error messages (6.5:1) |
 | `--color-star` | `#FFB020` | Rating stars, decorative |

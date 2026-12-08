@@ -34,7 +34,7 @@
   --color-paper: #f3f4f6;        /* Alternate section backgrounds */
   --color-line: #e5e7eb;         /* Borders, dividers */
   --color-mute: #5f6672;         /* Secondary text (5.8:1 on white, 5.3:1 on paper) */
-  --color-mute-soft: #a3a9b2;    /* Two-tone headline accent, large text only */
+  --color-mute-soft: #878e99;    /* Two-tone headline accent, large text only (3.3:1 on white) */
 
   /* ---- Color: on dark surfaces ---- */
   --color-on-dark: #ffffff;
@@ -1439,6 +1439,228 @@ address {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   7.4 Why choose us
+   Round photo with two floating badges, a checklist and three stats.
+   Stats count up when scrolled into view (script.js, initCounters);
+   the final numbers are in the HTML, so nothing is lost without JS.
+   -------------------------------------------------------------------------- */
+
+.why__inner {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+/* ---- Photo and badges ---- */
+.why__media {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.why__photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--color-paper); /* shows while the photo loads */
+}
+
+.why__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.why__chip {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+}
+
+.why__chip-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--color-ember-soft);
+  color: var(--color-ember-deep);
+}
+
+.why__chip-title {
+  display: block;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.why__chip-text {
+  display: block;
+  color: var(--color-mute);
+  font-size: var(--fs-xs);
+}
+
+.why__years {
+  position: absolute;
+  right: 2%;
+  bottom: 4%;
+  display: grid;
+  place-content: center;
+  width: clamp(7.5rem, 5.5rem + 8vw, 9.5rem);
+  aspect-ratio: 1;
+  padding: var(--space-3);
+  border: 0.5rem solid var(--color-white);
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+  text-align: center;
+}
+
+.why__years-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ember); /* 6.1:1 on ink */
+}
+
+.why__years-label {
+  margin-top: var(--space-1);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+}
+
+/* ---- Content ---- */
+.why__title {
+  margin-top: var(--space-5);
+}
+
+.why__title-soft {
+  color: var(--color-mute-soft);
+}
+
+.why__lead {
+  max-width: 34rem;
+  margin-top: var(--space-4);
+  color: var(--color-mute);
+  font-size: var(--fs-lead);
+}
+
+.why__list {
+  display: grid;
+  gap: var(--space-5) var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.why__item {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.why__check {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--color-ember);
+  color: var(--color-ink); /* ink on ember: 6.1:1 */
+}
+
+.why__check .icon {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 2.6;
+}
+
+.why__item-title {
+  display: block;
+}
+
+.why__item-text {
+  display: block;
+  color: var(--color-mute);
+  font-size: 0.9375rem;
+}
+
+/* ---- Stats ---- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-line);
+}
+
+/* Value first visually, label first in the HTML (dt before dd) */
+.stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.stats__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stats__unit {
+  color: var(--color-ember);
+}
+
+.stats__unit--small {
+  margin-left: 0.1em;
+  font-size: 0.6em;
+}
+
+.stats__label {
+  margin-top: var(--space-1);
+  color: var(--color-mute);
+  font-size: var(--fs-sm);
+}
+
+/* ---- Two-column checklist once there is room ---- */
+@media (min-width: 36em) {
+  .why__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Desktop: photo left, content right ---- */
+@media (min-width: 64em) {
+  .why__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--space-16);
+  }
+
+  .why__media {
+    max-width: 34rem;
+  }
+
+  .why__chip {
+    left: -0.75rem;
   }
 }
 
