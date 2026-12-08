@@ -31,6 +31,8 @@
     <symbol id="icon-storm" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.3-8 5.5 5.5 0 0 1 10.5 1.6A3.3 3.3 0 0 1 17.5 14"/><path d="m12 11-2.5 4.5H13L11 20"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24"><path d="M9 7H5v6h4v-2a4 4 0 0 1-4 4M19 7h-4v6h4v-2a4 4 0 0 1-4 4"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
   </svg>
 
   <!-- ============ HEADER ============ -->
@@ -453,6 +455,83 @@
             </figure>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews__head">
+          <p class="eyebrow">Real stories</p>
+          <h2 class="reviews__title" id="reviews-title">Neighbors who'd hire us again.</h2>
+        </div>
+
+        <div class="reviews__grid">
+          <!-- Featured review over a customer photo -->
+          <figure class="review review--featured">
+            <img class="review__photo" src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&w=800&h=1000&q=75"
+                 srcset="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&w=500&h=625&q=75 500w,
+                         https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&w=800&h=1000&q=75 800w"
+                 sizes="(min-width: 64em) 26rem, (min-width: 48em) 90vw, 100vw"
+                 alt="David K., a Summit Peak customer, smiling outdoors" width="800" height="1000" loading="lazy" decoding="async">
+            <div class="review__body">
+              <svg class="icon review__quote-icon" aria-hidden="true" focusable="false"><use href="#icon-quote"/></svg>
+              <blockquote class="review__quote">
+                <p>"Three companies quoted us. Summit Peak was the only one that climbed up and showed us what actually needed fixing. Fair price, zero pressure."</p>
+              </blockquote>
+              <figcaption class="review__author">
+                <strong>David K.</strong> <span class="review__town">· Clearwater, FL</span>
+                <span class="review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <div class="reviews__col">
+            <figure class="review review--card">
+              <p class="review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+              <blockquote class="review__quote">
+                <p>"A hurricane tore up half our shingles. They tarped it the same day, met our adjuster and had a new roof on within the week."</p>
+              </blockquote>
+              <figcaption class="review__author">
+                <img class="review__avatar" src="https://images.unsplash.com/photo-1562337404-3044c84ac061?auto=format&fit=crop&w=96&h=96&q=70" alt="" width="48" height="48" loading="lazy" decoding="async">
+                <span><strong class="review__name">Megan R.</strong><span class="review__town">Brandon, FL</span></span>
+              </figcaption>
+            </figure>
+
+            <dl class="review-stats">
+              <div class="review-stats__item">
+                <dt class="review-stats__label">Would recommend us</dt>
+                <dd class="review-stats__value">98%</dd>
+              </div>
+              <div class="review-stats__item">
+                <dt class="review-stats__label">Five-star reviews</dt>
+                <dd class="review-stats__value">380+</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="reviews__col">
+            <div class="review-rating">
+              <span class="review-rating__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"/></svg></span>
+              <p>
+                <span class="review-rating__value">4.9</span>
+                <span class="review__stars" aria-hidden="true">★★★★★</span>
+                <span class="review-rating__label">Average customer rating<span class="sr-only"> out of 5</span></span>
+              </p>
+            </div>
+
+            <figure class="review review--card">
+              <p class="review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+              <blockquote class="review__quote">
+                <p>"We had a leak nobody could find for two years. Their crew traced it in under an hour. Honest people who do excellent work."</p>
+              </blockquote>
+              <figcaption class="review__author">
+                <img class="review__avatar" src="https://images.unsplash.com/photo-1570840934347-4dc56c98b8ef?auto=format&fit=crop&w=96&h=96&q=70" alt="" width="48" height="48" loading="lazy" decoding="async">
+                <span><strong class="review__name">Priya S.</strong><span class="review__town">St. Petersburg, FL</span></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
