@@ -406,6 +406,57 @@ address {
   color: var(--color-on-dark);
 }
 
+/* Outline button for dark backgrounds (no arrow circle) */
+.btn--ghost {
+  padding-inline: var(--space-6);
+  border: 1.5px solid rgb(255 255 255 / 0.45);
+  color: var(--color-on-dark);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-on-dark);
+  box-shadow: none;
+}
+
+/* ---- Eyebrow: small pill label above headings ---- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.6;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-ember);
+}
+
+.eyebrow--on-dark {
+  border-color: rgb(255 255 255 / 0.3);
+  background-color: rgb(255 255 255 / 0.08);
+  color: var(--color-on-dark);
+}
+
+/* ---- Glass card: frosted panel for use over photos ---- */
+.glass-card {
+  display: block;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius-md);
+  background-color: rgb(17 20 24 / 0.35); /* fallback tint keeps text readable without blur support */
+  color: var(--color-on-dark);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
 /* ---- Logo ---- */
 .logo {
   display: inline-flex;
@@ -721,6 +772,357 @@ address {
 
   .site-header__call-text {
     display: inline;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   7.2 Hero
+   Full-bleed photo inside a rounded frame. The header sits on top of it
+   (.site-header--over-hero), so the content is padded below the header.
+   -------------------------------------------------------------------------- */
+
+.hero {
+  padding: var(--frame-inset) var(--frame-inset) 0;
+}
+
+.hero__frame {
+  position: relative;
+  isolation: isolate; /* keeps the image and overlay layers inside the frame */
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-ink); /* shows while the photo loads */
+  color: var(--color-on-dark);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+}
+
+/* Overlay for text contrast: darker and even on mobile, left-weighted on desktop */
+.hero__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(10 12 16 / 0.6) 0%, rgb(10 12 16 / 0.62) 45%, rgb(10 12 16 / 0.85) 100%);
+}
+
+.hero__inner {
+  display: grid;
+  align-content: end;
+  gap: var(--space-10);
+  padding-top: calc(var(--header-height) + var(--space-12));
+  padding-bottom: clamp(var(--space-6), 2vw + var(--space-4), var(--space-12));
+}
+
+.hero__content {
+  max-width: 46rem; /* fits "We build roofs" on one line at the largest size */
+}
+
+.hero__title {
+  margin-top: var(--space-6);
+}
+
+.hero__accent {
+  color: var(--color-ember);
+}
+
+.hero__lead {
+  max-width: 32rem;
+  margin-top: var(--space-5);
+  font-size: var(--fs-lead);
+  color: rgb(255 255 255 / 0.86); /* brighter than on-dark-mute: sits over a photo */
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-8);
+  font-size: var(--fs-sm);
+  color: var(--color-on-dark-mute);
+}
+
+.hero__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero__trust-item .icon {
+  color: var(--color-ember);
+}
+
+/* ---- Aside: badge, booking card, rating card ---- */
+.hero__aside {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.hero__badge {
+  display: none; /* desktop only */
+}
+
+.booking {
+  display: none; /* tablet and up */
+}
+
+/* Rating card */
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rating__avatars {
+  display: flex;
+}
+
+.rating__avatars img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.rating__avatars img + img {
+  margin-left: -0.625rem;
+}
+
+.rating__text {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--space-2);
+  align-items: center;
+  justify-content: start;
+  line-height: 1.4;
+}
+
+.rating__stars {
+  color: var(--color-star);
+  letter-spacing: 1px;
+}
+
+.rating__count {
+  grid-column: 1 / -1;
+  font-size: var(--fs-xs);
+  color: var(--color-on-dark-mute);
+}
+
+/* Booking card (link) */
+.booking {
+  width: 20rem;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.booking:hover {
+  transform: translateY(-2px);
+}
+
+.booking__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.booking__title {
+  font-weight: var(--fw-semibold);
+  font-size: 0.9375rem;
+}
+
+.booking__status {
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background-color: #4ade80;
+  color: #052e16; /* 9.7:1 on the green */
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+}
+
+.booking__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.booking__icon {
+  display: grid;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  flex: none;
+  border-radius: 0.75rem;
+  background-color: var(--color-ember-soft);
+  color: var(--color-ember-strong);
+}
+
+.booking__text {
+  display: grid;
+  flex: 1;
+}
+
+.booking__strong {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  letter-spacing: var(--tracking-snug);
+}
+
+.booking__meta {
+  font-size: var(--fs-xs);
+  color: var(--color-mute);
+}
+
+.booking__go {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.booking__go .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Rotating badge */
+.hero__badge {
+  width: 8.25rem;
+  height: 8.25rem;
+  margin-bottom: auto;
+  overflow: visible;
+}
+
+.hero__badge text {
+  fill: var(--color-on-dark);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 3.2px;
+}
+
+.hero__badge-ring {
+  transform-origin: 66px 66px;
+}
+
+.hero__badge-dot {
+  fill: var(--color-ember);
+}
+
+.hero__badge-arrow {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Tablet ---- */
+@media (min-width: 48em) {
+  .booking {
+    display: block;
+  }
+
+  .hero__aside {
+    grid-template-columns: auto auto;
+    align-items: end;
+    justify-content: start;
+  }
+}
+
+/* ---- Desktop: two columns, aside on the right ---- */
+@media (min-width: 64em) {
+  /* Full-screen hero on desktop only. Below this the content sets the height,
+     so tall portrait screens don't leave a big empty gap under the nav. */
+  .hero__frame {
+    min-height: min(calc(100svh - var(--frame-inset) * 2), 62rem);
+  }
+
+  .hero__frame::after {
+    background:
+      linear-gradient(90deg, rgb(10 12 16 / 0.85) 0%, rgb(10 12 16 / 0.62) 45%, rgb(10 12 16 / 0.05) 80%),
+      linear-gradient(0deg, rgb(10 12 16 / 0.55) 0%, transparent 35%);
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    padding-bottom: var(--space-12);
+  }
+
+  .hero__content {
+    align-self: center;
+  }
+
+  .hero__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    align-self: stretch;
+  }
+
+  .hero__badge {
+    display: block;
+  }
+
+  .rating {
+    width: 20rem;
+  }
+}
+
+/* ---- Motion: load-in stagger and badge rotation (only if motion is OK) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__reveal {
+    animation: hero-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(150ms + var(--i, 0) * var(--stagger) * 1.4);
+  }
+
+  .hero__badge-ring {
+    animation: spin 18s linear infinite;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
