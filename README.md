@@ -52,7 +52,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - [x] Design tokens and base styles
 - [x] Header and navigation
 - [x] Hero
-- [ ] Services
+- [x] Services
 - [ ] Why choose us and counters
 - [ ] Recent projects
 - [ ] Testimonials
