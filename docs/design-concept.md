@@ -30,12 +30,26 @@ Accessibility note: white text is never placed on the orange accent at small siz
 
 | Role | Size |
 |---|---|
-| Hero headline (h1) | 64px to 118px |
-| Section headline (h2) | 40px to 60px |
-| Card title (h3) | 20px to 24px |
-| Lead text | 18px to 20px |
-| Body | 16px |
-| Small / labels | 13px to 14px |
+| Token | Role | Size (375px → 1440px) |
+|---|---|---|
+| `--fs-display` | Hero headline (h1) | 48px → 118px |
+| `--fs-h2` | Section headline | 34px → 60px |
+| `--fs-statement` | Statement paragraph | 26px → 46px |
+| `--fs-h3` | Card title | 20px → 24px |
+| `--fs-lead` | Intro text | 17px → 20px |
+| `--fs-body` | Body | 16px |
+| `--fs-sm` / `--fs-xs` | Small text, labels | 14px / 13px |
+
+All tokens (color, type, spacing, radii, shadows, motion, layers) are defined at the top of `styles.css`.
+
+### Extra colors added with the tokens
+
+| Token | Hex | Use |
+|---|---|---|
+| `--color-ember-strong` | `#C4501A` | Accent-colored text at small sizes on white (4.7:1) |
+| `--color-mute-soft` | `#A3A9B2` | Gray half of two-tone headlines, large text only |
+| `--color-error` | `#B91C1C` | Form error messages (6.5:1) |
+| `--color-star` | `#FFB020` | Rating stars, decorative |
 
 ## Sections
 
