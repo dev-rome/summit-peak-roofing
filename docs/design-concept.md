@@ -25,7 +25,7 @@ Large rounded photo frames, big confident headlines with tight letter spacing, a
 | `--color-ember-soft` | `#FFF1EA` | Soft accent backgrounds (icon tiles, rating card) |
 | `--color-paper` | `#F3F4F6` | Alternate section and form backgrounds |
 | `--color-line` | `#E5E7EB` | Borders and dividers |
-| `--color-mute` | `#6B7280` | Secondary text (4.8:1 on white) |
+| `--color-mute` | `#5F6672` | Secondary text (5.8:1 on white, 5.3:1 on paper). Darkened from #6B7280, which fell below AA on paper |
 | `--color-white` | `#FFFFFF` | Page background, cards |
 
 Accessibility note: white text is never placed on the orange accent at small sizes. Buttons use ink backgrounds with an orange arrow circle.
@@ -56,6 +56,7 @@ All tokens (color, type, spacing, radii, shadows, motion, layers) are defined at
 |---|---|---|
 | `--color-ember-strong` | `#C4501A` | Accent-colored text at small sizes on white (4.7:1) |
 | `--color-mute-soft` | `#A3A9B2` | Gray half of two-tone headlines, large text only |
+| `--color-ember-deep` | `#A2400F` | Accent text on ember-soft badges (5.8:1) |
 | `--color-error` | `#B91C1C` | Form error messages (6.5:1) |
 | `--color-star` | `#FFB020` | Rating stars, decorative |
 
