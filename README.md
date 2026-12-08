@@ -53,7 +53,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - [x] Header and navigation
 - [x] Hero
 - [x] Services
-- [ ] Why choose us and counters
+- [x] Why choose us and counters
 - [ ] Recent projects
 - [ ] Testimonials
 - [ ] Process
