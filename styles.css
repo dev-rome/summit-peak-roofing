@@ -334,14 +334,395 @@ address {
 
 /* ==========================================================================
    6. Components
-   (Added with each feature branch.)
    ========================================================================== */
+
+/* ---- Icon (stroke icons from the SVG sprite) ---- */
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Button: pill with an accent arrow circle ----
+   Markup: <a class="btn btn--dark">Label <span class="btn__icon"><svg class="icon">…</svg></span></a> */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--color-ember);
+  color: var(--color-ink); /* ink on ember: 6.1:1 */
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn__icon .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 2.2;
+}
+
+.btn:hover .btn__icon {
+  transform: rotate(45deg);
+}
+
+.btn--light {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.btn--dark {
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+/* ---- Logo ---- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+}
+
+.logo__mark {
+  width: 2.25rem;
+  height: auto;
+}
+
+.logo__peak {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo__peak--accent {
+  stroke: var(--color-ember);
+}
+
+.logo__text {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-snug);
+}
 
 
 /* ==========================================================================
    7. Sections
-   (Added with each feature branch.)
    ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   7.1 Header and navigation
+   States:
+   - default                  solid white floating bar with shadow, ink text.
+                              Safe on any background.
+   - .site-header--over-hero  opt-in modifier (set in HTML) for pages that
+                              start with a dark hero: transparent bar with
+                              white text until the page scrolls.
+   - .is-scrolled             set by script.js once the page scrolls; turns
+                              the over-hero bar back into the solid bar.
+   - .is-menu-open            set by script.js: full-screen dark menu
+                              (mobile and tablet only).
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: fixed;
+  top: var(--frame-inset);
+  left: var(--frame-inset);
+  right: var(--frame-inset);
+  z-index: var(--z-header);
+  color: var(--color-ink);
+}
+
+/* Solid background layer: faded with opacity and transform only */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+}
+
+/* Logo sits first, menu toggle last on small screens */
+.site-header .logo { margin-right: auto; }
+.site-header .nav { order: 3; }
+
+/* Call button: icon-only circle below desktop, full pill on desktop */
+.site-header__call {
+  min-height: 2.75rem;
+  padding: var(--space-1);
+  gap: var(--space-2);
+}
+
+.site-header__call-text {
+  display: none;
+}
+
+/* ---- Over-hero state: transparent until scrolled ---- */
+.site-header--over-hero:not(.is-scrolled) {
+  color: var(--color-on-dark);
+}
+
+.site-header--over-hero:not(.is-scrolled)::before {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+}
+
+.site-header--over-hero:not(.is-scrolled) .site-header__call {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+/* ---- Menu toggle (hamburger -> X) ---- */
+.nav__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: inherit;
+}
+
+.nav__toggle-bars,
+.nav__toggle-bars::before,
+.nav__toggle-bars::after {
+  display: block;
+  width: 1.375rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast);
+}
+
+.nav__toggle-bars {
+  position: relative;
+}
+
+.nav__toggle-bars::before,
+.nav__toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav__toggle-bars::before { transform: translateY(-7px); }
+.nav__toggle-bars::after { transform: translateY(7px); }
+
+.is-menu-open .nav__toggle-bars { background-color: transparent; }
+.is-menu-open .nav__toggle-bars::before { transform: rotate(45deg); }
+.is-menu-open .nav__toggle-bars::after { transform: rotate(-45deg); }
+
+/* ---- Mobile / tablet menu panel ---- */
+.nav__menu {
+  position: fixed;
+  inset: 0; /* fixed: covers the whole viewport */
+  z-index: -1; /* behind the bar's logo, call button and toggle */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-10);
+  padding:
+    calc(var(--header-height) + var(--frame-inset) + var(--space-8))
+    calc(var(--gutter) + var(--frame-inset))
+    var(--space-10);
+  overflow-y: auto;
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-1rem);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+
+.is-menu-open .nav__menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+/* While the menu is open the bar reads as part of the dark panel */
+.site-header.is-menu-open { color: var(--color-on-dark); }
+.site-header.is-menu-open::before { opacity: 0; }
+.site-header.is-menu-open .site-header__call {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nav__link {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.1;
+}
+
+.nav__extras {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-on-dark-line);
+}
+
+.nav__phone {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--fw-semibold);
+}
+
+.nav__hours {
+  color: var(--color-on-dark-mute);
+  font-size: var(--fs-sm);
+}
+
+/* Lock page scroll while the menu is open */
+.has-menu-open {
+  overflow: hidden;
+}
+
+/* ---- Desktop: inline pill navigation ---- */
+@media (min-width: 64em) {
+  .site-header .nav {
+    order: 0;
+    margin-right: auto;
+  }
+
+  .nav__toggle,
+  .nav__extras {
+    display: none;
+  }
+
+  /* Reset the panel back into the bar */
+  .nav__menu {
+    position: static;
+    z-index: auto;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    color: inherit;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .nav__list {
+    flex-direction: row;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-paper);
+  }
+
+  /* Frosted-glass pill while transparent over the hero */
+  .site-header--over-hero:not(.is-scrolled) .nav__list {
+    border-color: rgb(255 255 255 / 0.2);
+    background-color: rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav__link {
+    position: relative;
+    padding: var(--space-2) var(--space-5);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-medium);
+    letter-spacing: normal;
+    line-height: 1.5;
+    border-radius: var(--radius-pill);
+  }
+
+  /* Animated underline */
+  .nav__link::after {
+    content: "";
+    position: absolute;
+    left: var(--space-5);
+    right: var(--space-5);
+    bottom: 0.35rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--color-ember);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .nav__link:hover::after,
+  .nav__link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .site-header__call {
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-5);
+    gap: var(--space-3);
+  }
+
+  .site-header__call-text {
+    display: inline;
+  }
+}
 
 
 /* ==========================================================================
