@@ -1794,6 +1794,275 @@ address {
 }
 
 
+/* --------------------------------------------------------------------------
+   7.6 Testimonials
+   Featured review over a photo in the middle, review cards and proof
+   cards either side. The featured review comes first in the HTML so it
+   leads on phones; the grid moves it to the middle on desktop.
+   Stars are decorative text; each rating has a text alternative.
+   -------------------------------------------------------------------------- */
+
+.reviews__head {
+  margin-bottom: var(--space-10);
+  text-align: center;
+}
+
+.reviews__title {
+  margin-top: var(--space-5);
+}
+
+.reviews__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.reviews__col {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.review {
+  margin: 0;
+}
+
+.review__stars {
+  color: var(--color-star);
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+/* ---- Review card ---- */
+.review--card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+/* Author sits at the bottom when the card is stretched */
+.review--card .review__author {
+  margin-top: auto;
+}
+
+.review--card .review__quote {
+  margin: var(--space-4) 0 var(--space-6);
+  font-size: 1.03125rem;
+}
+
+.review__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.review__avatar {
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review__name {
+  display: block;
+  line-height: var(--lh-snug);
+}
+
+.review__town {
+  display: block;
+  color: var(--color-mute);
+  font-size: var(--fs-sm);
+}
+
+/* ---- Featured review over a photo ---- */
+.review--featured {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 30rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-ink); /* shows while the photo loads */
+  color: var(--color-on-dark);
+  isolation: isolate;
+}
+
+.review__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.review--featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 25%, rgb(10 12 16 / 0.7) 55%, rgb(10 12 16 / 0.92) 100%);
+}
+
+.review__body {
+  padding: var(--space-6);
+}
+
+.review__quote-icon {
+  width: 2.125rem;
+  height: 2.125rem;
+  color: var(--color-ember);
+}
+
+.review--featured .review__quote {
+  margin: var(--space-3) 0 var(--space-5);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-snug);
+}
+
+.review--featured .review__author {
+  display: block;
+}
+
+.review--featured .review__town {
+  display: inline;
+  color: var(--color-on-dark-mute);
+  font-size: var(--fs-body);
+}
+
+.review--featured .review__stars {
+  margin-left: var(--space-2);
+}
+
+/* ---- Proof cards ---- */
+.review-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-paper);
+}
+
+.review-stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.review-stats__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.9rem + 1.4vw, 2.75rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.review-stats__label {
+  color: var(--color-mute);
+  font-size: var(--fs-sm);
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-ember-soft);
+}
+
+.review-rating__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  color: var(--color-ember-deep);
+}
+
+.review-rating__icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.review-rating__value {
+  margin-right: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.review-rating__label {
+  display: block;
+  color: var(--color-mute);
+  font-size: var(--fs-sm);
+}
+
+/* ---- Tablet: featured review across the top, two columns below ---- */
+@media (min-width: 48em) {
+  .reviews__head {
+    margin-bottom: var(--space-12);
+  }
+
+  .reviews__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review--featured {
+    grid-column: 1 / -1;
+    min-height: 26rem;
+  }
+
+  .review__body {
+    max-width: 40rem;
+    padding: var(--space-8);
+  }
+}
+
+/* ---- Desktop: three columns with the featured review in the middle ---- */
+@media (min-width: 64em) {
+  .reviews__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .review--featured {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 28rem;
+  }
+
+  .review__body {
+    padding: var(--space-8) var(--space-6);
+  }
+
+  /* Review cards take the extra height; proof cards stay compact */
+  .reviews__col:first-of-type {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-rows: 1fr auto;
+  }
+
+  .reviews__col:last-of-type {
+    grid-column: 3;
+    grid-row: 1;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+
 /* ==========================================================================
    8. Reduced motion
    Respect the user's OS setting: effectively disable animation and
