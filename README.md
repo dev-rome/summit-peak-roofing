@@ -56,7 +56,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - [x] Why choose us and counters
 - [x] Recent projects
 - [x] Testimonials
-- [ ] Process
+- [x] Process
 - [ ] Service areas
 - [ ] Call to action banner
 - [ ] Contact form with validation
