@@ -2,11 +2,361 @@
    Summit Peak Roofing: styles
    Mobile-first. Naming follows BEM (block__element--modifier).
 
-   Table of contents (filled in as each feature is built):
+   Table of contents:
    1. Design tokens
-   2. Reset and base
-   3. Layout utilities
-   4. Components (buttons, cards, eyebrow)
-   5. Sections (header, hero, services, ...)
-   6. Motion and reduced motion
+   2. Reset
+   3. Base elements
+   4. Layout utilities
+   5. Accessibility helpers
+   6. Components (added per feature)
+   7. Sections (added per feature)
+   8. Reduced motion
    ========================================================================== */
+
+
+/* ==========================================================================
+   1. Design tokens
+   All colors, type, spacing, radii, shadows and motion live here.
+   Components reference tokens only, never raw values.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: brand ---- */
+  --color-ink: #111418;          /* Headings, body text, dark surfaces */
+  --color-ink-2: #1d2229;        /* Cards on dark surfaces */
+  --color-ember: #f26a2e;        /* Accent. On white: large text/icons only (3.0:1) */
+  --color-ember-strong: #c4501a; /* Accent text at small sizes on white (4.7:1) */
+  --color-ember-soft: #fff1ea;   /* Tinted accent backgrounds */
+
+  /* ---- Color: neutrals ---- */
+  --color-white: #ffffff;
+  --color-paper: #f3f4f6;        /* Alternate section backgrounds */
+  --color-line: #e5e7eb;         /* Borders, dividers */
+  --color-mute: #6b7280;         /* Secondary text (4.8:1 on white) */
+  --color-mute-soft: #a3a9b2;    /* Two-tone headline accent, large text only */
+
+  /* ---- Color: on dark surfaces ---- */
+  --color-on-dark: #ffffff;
+  --color-on-dark-mute: rgb(255 255 255 / 0.72); /* 9.6:1 on ink */
+  --color-on-dark-line: rgb(255 255 255 / 0.12);
+
+  /* ---- Color: feedback ---- */
+  --color-success: #15803d;
+  --color-error: #b91c1c;        /* Form errors (6.5:1 on white) */
+  --color-star: #ffb020;         /* Rating stars (decorative) */
+
+  /* ---- Color: roles ---- */
+  --color-text: var(--color-ink);
+  --color-bg: var(--color-white);
+  --color-focus: var(--color-ember);
+
+  /* ---- Typography: families ---- */
+  --font-display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ---- Typography: fluid scale (375px -> 1440px viewport) ---- */
+  --fs-display: clamp(3rem, 1.46rem + 6.57vw, 7.375rem);      /* 48 -> 118  hero h1 */
+  --fs-h2: clamp(2.125rem, 1.55rem + 2.44vw, 3.75rem);        /* 34 -> 60   section titles */
+  --fs-statement: clamp(1.625rem, 1.19rem + 1.88vw, 2.875rem); /* 26 -> 46  statement text */
+  --fs-h3: clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem);          /* 20 -> 24   card titles */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.28vw, 1.25rem);        /* 17 -> 20   intro text */
+  --fs-body: 1rem;                                            /* 16 */
+  --fs-sm: 0.875rem;                                          /* 14 */
+  --fs-xs: 0.8125rem;                                         /* 13 */
+
+  /* ---- Typography: weights, leading, tracking ---- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-tight: 1.02;
+  --lh-snug: 1.2;
+  --lh-body: 1.6;
+  --tracking-tight: -0.035em;
+  --tracking-snug: -0.02em;
+  --tracking-wide: 0.08em;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-section: clamp(4.5rem, 3.4rem + 4.7vw, 7.5rem); /* 72 -> 120 */
+
+  /* ---- Layout ---- */
+  --container-max: 77.5rem;                  /* 1240px */
+  --gutter: clamp(1.25rem, 0.8rem + 1.9vw, 2rem); /* 20 -> 32 */
+  --frame-inset: clamp(0.5rem, 0.3rem + 0.8vw, 0.875rem); /* 8 -> 14, rounded section frames */
+  --header-height: 5rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 0.875rem;  /* 14: inputs, icon tiles */
+  --radius-md: 1.25rem;   /* 20: small cards */
+  --radius-lg: 1.75rem;   /* 28: cards, photos */
+  --radius-xl: 2.5rem;    /* 40: section frames */
+  --radius-pill: 999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgb(17 20 24 / 0.06), 0 2px 8px rgb(17 20 24 / 0.04);
+  --shadow-md: 0 8px 24px rgb(17 20 24 / 0.08), 0 2px 6px rgb(17 20 24 / 0.04);
+  --shadow-lg: 0 20px 50px rgb(17 20 24 / 0.14);
+
+  /* ---- Motion (transform and opacity only) ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-base: 350ms;
+  --dur-slow: 700ms;
+  --stagger: 90ms;
+
+  /* ---- Layers ---- */
+  --z-base: 1;
+  --z-header: 100;
+  --z-menu: 200;
+  --z-skip: 300;
+}
+
+
+/* ==========================================================================
+   2. Reset
+   A small modern reset: predictable box model, no default margins,
+   responsive media and form controls that inherit fonts.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+
+/* ==========================================================================
+   3. Base elements
+   ========================================================================== */
+
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip; /* guard against stray horizontal scroll */
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-display); }
+h2 { font-size: var(--fs-h2); }
+h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-snug);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+strong,
+b {
+  font-weight: var(--fw-semibold);
+}
+
+address {
+  font-style: normal;
+}
+
+::selection {
+  background-color: var(--color-ember-soft);
+  color: var(--color-ink);
+}
+
+/* Visible focus for keyboard users only */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* ==========================================================================
+   4. Layout utilities
+   ========================================================================== */
+
+/* Centered content column with fluid side padding */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Standard vertical rhythm for page sections */
+.section {
+  padding-block: var(--space-section);
+}
+
+/* Rounded, inset section "frame" used for dark and tinted sections */
+.section--framed {
+  margin-inline: var(--frame-inset);
+  border-radius: var(--radius-xl);
+}
+
+.section--paper { background-color: var(--color-paper); }
+
+.section--dark {
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+
+/* ==========================================================================
+   5. Accessibility helpers
+   ========================================================================== */
+
+/* Hide visually, keep available to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: hidden until focused */
+.skip-link {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-pill);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   6. Components
+   (Added with each feature branch.)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   7. Sections
+   (Added with each feature branch.)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   8. Reduced motion
+   Respect the user's OS setting: effectively disable animation and
+   transitions everywhere. Individual features may also check this in JS.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
