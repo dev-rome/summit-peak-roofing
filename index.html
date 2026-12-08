@@ -127,7 +127,8 @@
             <svg class="hero__badge" viewBox="0 0 132 132" aria-hidden="true" focusable="false">
               <defs><path id="hero-badge-circle" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
               <g class="hero__badge-ring">
-                <text><textPath href="#hero-badge-circle">FREE ROOF INSPECTION • SINCE 2008 •</textPath></text>
+                <!-- textLength = circle circumference (2πr, r=50) so the text fills the ring exactly once -->
+                <text><textPath href="#hero-badge-circle" textLength="314" lengthAdjust="spacing">FREE ROOF INSPECTION • SINCE 2008 •</textPath></text>
               </g>
               <circle class="hero__badge-dot" cx="66" cy="66" r="28"/>
               <path class="hero__badge-arrow" d="M58 74 74 58M60 58h14v14"/>
