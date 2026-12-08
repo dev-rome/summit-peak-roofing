@@ -1,6 +1,6 @@
 # Summit Peak Roofing
 
-A premium one-page website for **Summit Peak Roofing**, a fictional roofing company in Denver, CO.
+A premium one-page website for **Summit Peak Roofing**, a fictional roofing company in Tampa, FL.
 Built as a portfolio sample to show local business owners what a modern, high-converting contractor site looks like.
 
 > This is a sample website. The business, reviews and numbers are fictional.
@@ -50,8 +50,8 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 - [x] Project setup
 - [x] Design tokens and base styles
-- [ ] Header and navigation
-- [ ] Hero
+- [x] Header and navigation
+- [x] Hero
 - [ ] Services
 - [ ] Why choose us and counters
 - [ ] Recent projects
