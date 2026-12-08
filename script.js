@@ -116,5 +116,54 @@ function initAccordions() {
   });
 }
 
+/* --------------------------------------------------------------------------
+   Counters (why choose us stats)
+   - Elements with [data-count-to] hold their final value in the HTML.
+   - When one scrolls into view it counts up from zero once, with ease-out.
+   - Skipped for reduced motion and when IntersectionObserver is missing,
+     so the final value simply stays in place.
+   -------------------------------------------------------------------------- */
+function initCounters() {
+  const counters = document.querySelectorAll('[data-count-to]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!counters.length || reduceMotion || !('IntersectionObserver' in window)) return;
+
+  const DURATION = 1600;
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+  const format = (value, decimals) =>
+    value.toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+
+  const run = (el) => {
+    const target = parseFloat(el.dataset.countTo);
+    const decimals = parseInt(el.dataset.countDecimals || '0', 10);
+    const start = performance.now();
+
+    const tick = (now) => {
+      const progress = Math.min((now - start) / DURATION, 1);
+      el.textContent = format(target * easeOut(progress), decimals);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      run(entry.target);
+    });
+  }, { threshold: 0.6 });
+
+  counters.forEach((el) => {
+    el.textContent = format(0, parseInt(el.dataset.countDecimals || '0', 10));
+    observer.observe(el);
+  });
+}
+
 initHeader();
 initAccordions();
+initCounters();

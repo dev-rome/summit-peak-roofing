@@ -30,6 +30,7 @@
     <symbol id="icon-inspect" viewBox="0 0 24 24"><path d="M3 12 11 5l8 7"/><path d="M5.5 10v9H11"/><circle cx="16" cy="16" r="3.5"/><path d="m18.5 18.5 2.5 2.5"/></symbol>
     <symbol id="icon-storm" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.3-8 5.5 5.5 0 0 1 10.5 1.6A3.3 3.3 0 0 1 17.5 14"/><path d="m12 11-2.5 4.5H13L11 20"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   </svg>
 
   <!-- ============ HEADER ============ -->
@@ -286,6 +287,74 @@
               <span class="services__badge">24/7</span>
             </figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section class="section why" id="why-us" aria-labelledby="why-title">
+      <div class="container why__inner">
+        <div class="why__media">
+          <div class="why__photo">
+            <img src="https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=900&h=900&q=75"
+                 srcset="https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=600&h=600&q=75 600w,
+                         https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=900&h=900&q=75 900w,
+                         https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=1200&h=1200&q=75 1200w"
+                 sizes="(min-width: 64em) 36rem, (min-width: 48em) 30rem, 90vw"
+                 alt="A Summit Peak roofer in a safety harness sealing a shingle roof under a blue sky"
+                 width="900" height="900" loading="lazy" decoding="async">
+          </div>
+
+          <p class="why__chip">
+            <span class="why__chip-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"/></svg></span>
+            <span><strong class="why__chip-title">Licensed &amp; insured</strong><span class="why__chip-text">Florida roofing contractor</span></span>
+          </p>
+
+          <p class="why__years">
+            <strong class="why__years-value">15+</strong>
+            <span class="why__years-label">Years of experience</span>
+          </p>
+        </div>
+
+        <div class="why__content">
+          <p class="eyebrow">Why Summit Peak</p>
+          <h2 class="why__title" id="why-title">Your partner for a roof that <span class="why__title-soft">outlasts the storms.</span></h2>
+          <p class="why__lead">We've built our name one roof and one neighbor at a time. Here's what every Summit Peak project includes.</p>
+
+          <ul class="why__list" role="list">
+            <li class="why__item">
+              <span class="why__check"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg></span>
+              <span><strong class="why__item-title">Upfront pricing</strong><span class="why__item-text">Your written estimate is your final price.</span></span>
+            </li>
+            <li class="why__item">
+              <span class="why__check"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg></span>
+              <span><strong class="why__item-title">Our own crews</strong><span class="why__item-text">Trained employees, never day-hire subs.</span></span>
+            </li>
+            <li class="why__item">
+              <span class="why__check"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg></span>
+              <span><strong class="why__item-title">Spotless cleanup</strong><span class="why__item-text">A magnetic sweep for every stray nail.</span></span>
+            </li>
+            <li class="why__item">
+              <span class="why__check"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg></span>
+              <span><strong class="why__item-title">10-year warranty</strong><span class="why__item-text">Workmanship coverage, in writing.</span></span>
+            </li>
+          </ul>
+
+          <!-- Stats: final values are in the HTML; script.js counts up to them when they scroll into view -->
+          <dl class="stats">
+            <div class="stats__item">
+              <dt class="stats__label">Roofs completed</dt>
+              <dd class="stats__value"><span data-count-to="1200">1,200</span><span class="stats__unit" aria-hidden="true">+</span></dd>
+            </div>
+            <div class="stats__item">
+              <dt class="stats__label">Average rating<span class="sr-only"> out of 5</span></dt>
+              <dd class="stats__value"><span data-count-to="4.9" data-count-decimals="1">4.9</span><span class="stats__unit" aria-hidden="true">★</span></dd>
+            </div>
+            <div class="stats__item">
+              <dt class="stats__label">Inspection booking</dt>
+              <dd class="stats__value"><span data-count-to="48">48</span><span class="stats__unit stats__unit--small">hr</span></dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
