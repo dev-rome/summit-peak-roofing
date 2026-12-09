@@ -3,9 +3,17 @@
 A premium one-page website for **Summit Peak Roofing**, a fictional roofing company in Tampa, FL.
 Built as a portfolio sample to show local business owners what a modern, high-converting contractor site looks like.
 
-**Live demo:** https://steady-concha-04f806.netlify.app/
+**Live demo:** https://summit-peak-roof.netlify.app/
 
 > This is a sample website. The business, reviews and numbers are fictional.
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/desktop.jpg" alt="Summit Peak Roofing home page on desktop: a dusk photo of a Florida home behind the headline &quot;We build roofs that last.&quot;" width="640">
+  &nbsp;
+  <img src="docs/screenshots/mobile.jpg" alt="The same hero section on a phone, with the call button and menu in the header" width="180">
+</p>
 
 ## Tech stack
 
@@ -28,7 +36,8 @@ summit-peak-roofing/
 │   └── images/                # Local images (currently none: photos load from Unsplash)
 └── docs/
     ├── design-concept.md   # Palette, type, layout and inspiration
-    └── mockup.html         # Approved visual mockup (reference only)
+    ├── mockup.html         # Approved visual mockup (reference only)
+    └── screenshots/        # README screenshots (desktop and phone)
 ```
 
 ## Run locally
@@ -76,6 +85,19 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - Responsive at 375px, 768px, 1024px and 1440px with no horizontal scrolling
 - WCAG AA color contrast, visible focus states, full keyboard support
 - Lighthouse 90+ for Performance, Accessibility and Best Practices. SEO scores lower on purpose: the page is `noindex` because it is a sample site for a fictional business
+
+### Lighthouse results
+
+Lighthouse 13.7 on the live site, December 2026 (median of three runs):
+
+| | Mobile | Desktop |
+|---|---|---|
+| Performance | 98 | 99 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 66* | 66* |
+
+\* The only failing SEO check is "Page is blocked from indexing", from the intentional `noindex`.
 
 ## Credits
 
