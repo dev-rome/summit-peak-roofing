@@ -63,14 +63,14 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - [x] Footer
 - [x] Animations and reduced motion
 - [x] SEO, schema markup and performance pass
-- [ ] Accessibility audit and cross-device QA
+- [x] Accessibility audit and cross-device QA
 - [ ] Deploy
 
 ## Quality targets
 
 - Responsive at 375px, 768px, 1024px and 1440px with no horizontal scrolling
 - WCAG AA color contrast, visible focus states, full keyboard support
-- Lighthouse 90+ for Performance, Accessibility, Best Practices and SEO
+- Lighthouse 90+ for Performance, Accessibility and Best Practices. SEO scores lower on purpose: the page is `noindex` because it is a sample site for a fictional business
 
 ## Credits
 
