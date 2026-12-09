@@ -34,6 +34,8 @@
     <symbol id="icon-quote" viewBox="0 0 24 24"><path d="M9 7H5v6h4v-2a4 4 0 0 1-4 4M19 7h-4v6h4v-2a4 4 0 0 1-4 4"/></symbol>
     <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
     <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   </svg>
 
   <!-- ============ HEADER ============ -->
@@ -624,6 +626,97 @@
             </button>
           </form>
           <p class="cta__message" id="cta-message" role="status" data-callback-message></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <div class="contact__intro">
+          <p class="eyebrow">Contact us</p>
+          <h2 class="contact__title" id="contact-title">Let's talk about <span class="contact__title-soft">your roof.</span></h2>
+          <p class="contact__lead">Tell us a little about your home and we'll reach out within one business day.</p>
+
+          <ul class="contact__cards" role="list">
+            <li>
+              <a class="contact-card" href="tel:+15551234567">
+                <span class="contact-card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg></span>
+                <span class="contact-card__text">
+                  <span class="contact-card__label">Call or text</span>
+                  <span class="contact-card__value">(555) 123-4567</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-card" href="mailto:info@summitpeakroofing.com">
+                <span class="contact-card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg></span>
+                <span class="contact-card__text">
+                  <span class="contact-card__label">Email</span>
+                  <span class="contact-card__value">info@<wbr>summitpeakroofing.com</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="contact-card contact-card--hours">
+                <h3 class="hours__title"><svg class="icon hours__icon" aria-hidden="true" focusable="false"><use href="#icon-clock"/></svg>Business hours</h3>
+                <dl class="hours">
+                  <div class="hours__row"><dt>Monday – Friday</dt><dd>7:00 am – 6:00 pm</dd></div>
+                  <div class="hours__row"><dt>Saturday</dt><dd>8:00 am – 2:00 pm</dd></div>
+                  <div class="hours__row"><dt>Sunday</dt><dd class="hours__closed">Closed</dd></div>
+                </dl>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact__panel">
+          <h3 class="contact__form-title" id="quote-title">Request a free quote</h3>
+          <p class="contact__form-note">All fields are required unless marked optional.</p>
+
+          <form class="quote-form" action="#" method="post" novalidate aria-labelledby="quote-title" data-quote-form>
+            <div class="field">
+              <label class="field__label" for="quote-name">Full name</label>
+              <input class="field__control" id="quote-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required aria-describedby="quote-name-error">
+              <p class="field__error" id="quote-name-error" data-error-for="quote-name"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="quote-phone">Phone</label>
+              <input class="field__control" id="quote-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 000-0000" required aria-describedby="quote-phone-error">
+              <p class="field__error" id="quote-phone-error" data-error-for="quote-phone"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="quote-email">Email</label>
+              <input class="field__control" id="quote-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="quote-email-error">
+              <p class="field__error" id="quote-email-error" data-error-for="quote-email"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="quote-service">Service</label>
+              <select class="field__control field__control--select" id="quote-service" name="service" required aria-describedby="quote-service-error">
+                <option value="">Select a service</option>
+                <option>Roof repair</option>
+                <option>Roof replacement</option>
+                <option>Roof inspection</option>
+                <option>Storm damage</option>
+                <option>Not sure yet</option>
+              </select>
+              <p class="field__error" id="quote-service-error" data-error-for="quote-service"></p>
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="quote-address">Property address</label>
+              <input class="field__control" id="quote-address" name="address" type="text" autocomplete="street-address" placeholder="Street, city, ZIP" required aria-describedby="quote-address-error">
+              <p class="field__error" id="quote-address-error" data-error-for="quote-address"></p>
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="quote-message">Message <span class="field__optional">(optional)</span></label>
+              <textarea class="field__control field__control--textarea" id="quote-message" name="message" rows="4" placeholder="Tell us about your roof…"></textarea>
+            </div>
+            <button class="btn btn--dark quote-form__submit" type="submit">
+              Send my request
+              <span class="btn__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></span>
+            </button>
+            <p class="quote-form__status" role="status" tabindex="-1" data-quote-status></p>
+          </form>
         </div>
       </div>
     </section>
