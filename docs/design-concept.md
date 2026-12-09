@@ -59,7 +59,8 @@ All tokens (color, type, spacing, radii, shadows, motion, layers) are defined at
 | `--color-ember-deep` | `#A2400F` | Accent text on ember-soft badges (5.8:1) |
 | `--color-error` | `#B91C1C` | Form error messages (6.5:1) |
 | `--color-error-on-dark` | `#FCA5A5` | Form error messages on dark or photo backgrounds (9.6:1 on ink) |
-| `--color-star` | `#FFB020` | Rating stars, decorative |
+| `--color-star` | `#FFB020` | Rating stars on dark or photo backgrounds |
+| `--color-star-strong` | `#B8740A` | Rating stars on light backgrounds (3.8:1, meets 3:1 for graphics) |
 
 ## Sections
 
