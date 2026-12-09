@@ -3,6 +3,8 @@
 A premium one-page website for **Summit Peak Roofing**, a fictional roofing company in Tampa, FL.
 Built as a portfolio sample to show local business owners what a modern, high-converting contractor site looks like.
 
+**Live demo:** https://steady-concha-04f806.netlify.app/
+
 > This is a sample website. The business, reviews and numbers are fictional.
 
 ## Tech stack
@@ -10,7 +12,7 @@ Built as a portfolio sample to show local business owners what a modern, high-co
 - Plain HTML, CSS and vanilla JavaScript (no frameworks, no build step)
 - Google Fonts: Inter Tight (headings) and Inter (body)
 - Photos from [Unsplash](https://unsplash.com)
-- Deployed on Netlify or Vercel as a static site
+- Deployed on [Netlify](https://www.netlify.com) as a static site: every merge to `main` redeploys automatically
 
 ## Project structure
 
@@ -19,8 +21,11 @@ summit-peak-roofing/
 ├── index.html          # Page markup
 ├── styles.css          # All styles (design tokens, layout, components)
 ├── script.js           # Small vanilla JS (menu, reveals, counters, form)
+├── netlify.toml        # Netlify settings and response headers
 ├── assets/
-│   └── images/         # Local images (logo, favicon, social preview)
+│   ├── favicon.svg            # Browser tab icon
+│   ├── apple-touch-icon.png   # iPhone home-screen icon (180×180)
+│   └── images/                # Local images (currently none: photos load from Unsplash)
 └── docs/
     ├── design-concept.md   # Palette, type, layout and inspiration
     └── mockup.html         # Approved visual mockup (reference only)
@@ -64,7 +69,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - [x] Animations and reduced motion
 - [x] SEO, schema markup and performance pass
 - [x] Accessibility audit and cross-device QA
-- [ ] Deploy
+- [x] Deploy
 
 ## Quality targets
 
