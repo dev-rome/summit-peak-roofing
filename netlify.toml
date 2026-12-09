@@ -1,0 +1,24 @@
+# Netlify configuration for Summit Peak Roofing
+# Plain static site: no build step, the repo root is published as-is.
+
+[build]
+  publish = "."
+  command = ""
+
+# Security headers and noindex for every page and file
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Sample site for a fictional business: keep it out of search results
+    # (backs up the <meta name="robots"> tag in index.html)
+    X-Robots-Tag = "noindex"
+
+# Icons rarely change: let browsers cache them for a week
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
