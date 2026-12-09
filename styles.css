@@ -45,7 +45,8 @@
   --color-success: #15803d;
   --color-error: #b91c1c;        /* Form errors (6.5:1 on white) */
   --color-error-on-dark: #fca5a5; /* Form errors on dark/photo surfaces (9.6:1 on ink) */
-  --color-star: #ffb020;         /* Rating stars (decorative) */
+  --color-star: #ffb020;         /* Rating stars on dark or photo surfaces */
+  --color-star-strong: #b8740a;  /* Rating stars on light surfaces (3.8:1 on white, non-text) */
 
   /* ---- Color: roles ---- */
   --color-text: var(--color-ink);
@@ -491,7 +492,8 @@ address {
 
 .logo__text {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.25rem); /* 18 -> 20 */
+  white-space: nowrap;
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-snug);
 }
@@ -1830,6 +1832,13 @@ address {
   color: var(--color-star);
   letter-spacing: 0.12em;
   line-height: 1;
+}
+
+/* Stars on white cards and the tinted rating card need the deeper amber
+   to keep 3:1 contrast as a meaningful graphic */
+.review--card .review__stars,
+.review-rating .review__stars {
+  color: var(--color-star-strong);
 }
 
 /* ---- Review card ---- */
