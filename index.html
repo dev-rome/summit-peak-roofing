@@ -4,15 +4,90 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Summit Peak Roofing | Roof Repair &amp; Replacement in Tampa, FL</title>
-  <meta name="description" content="Summit Peak Roofing is Tampa Bay's trusted roofer since 2008. Roof repair, replacement, inspections and hurricane and storm damage restoration. Licensed, insured, 10-year workmanship warranty.">
+  <meta name="description" content="Tampa Bay's trusted roofer since 2008. Roof repair, replacement, inspections and storm damage restoration. Licensed, insured, 10-year warranty.">
+  <!-- Sample site for a fictional business: keep it out of search results -->
+  <meta name="robots" content="noindex">
 
-  <!-- Fonts -->
+  <meta name="theme-color" content="#111418">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Social sharing (Open Graph and X/Twitter cards).
+       og:url and canonical are added once the deploy domain is known. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Summit Peak Roofing">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Summit Peak Roofing | Roof Repair &amp; Replacement in Tampa, FL">
+  <meta property="og:description" content="Tampa Bay's trusted roofer since 2008. Repairs, replacements, inspections and storm damage, backed by a 10-year workmanship warranty.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1786550860403-4a58f184643e?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A single-story Tampa home with a gray hip roof at dusk">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Performance: connect early to the image and font servers -->
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Only the weights the page uses: Inter Tight 500/600, Inter 400/500/600 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+
+  <!-- Structured data: local business details for search engines.
+       No ratings are marked up: the reviews on this sample site are illustrative. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RoofingContractor",
+    "name": "Summit Peak Roofing",
+    "description": "Roof repair, roof replacement, roof inspections and hurricane and storm damage restoration across Tampa Bay since 2008.",
+    "image": "https://images.unsplash.com/photo-1786550860403-4a58f184643e?auto=format&fit=crop&w=1200&h=630&q=80",
+    "telephone": "+1-555-123-4567",
+    "email": "info@summitpeakroofing.com",
+    "foundingDate": "2008",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tampa",
+      "addressRegion": "FL",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Tampa, FL" },
+      { "@type": "City", "name": "St. Petersburg, FL" },
+      { "@type": "City", "name": "Clearwater, FL" },
+      { "@type": "City", "name": "Brandon, FL" },
+      { "@type": "City", "name": "Riverview, FL" },
+      { "@type": "City", "name": "Wesley Chapel, FL" },
+      { "@type": "City", "name": "Lutz, FL" },
+      { "@type": "City", "name": "Largo, FL" }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "14:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Roofing services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roof repair" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roof replacement" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roof inspection" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Storm damage restoration" } }
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -265,28 +340,48 @@
         <!-- Photo and key stat for the open service. Inactive slides are hidden from screen readers. -->
         <div class="services__media" data-reveal>
           <figure class="services__slide is-active" data-accordion-slide="repair">
-            <img class="services__image" src="https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?auto=format&fit=crop&w=900&h=1100&q=75" alt="A roofer repairing a clay tile roof" width="900" height="1100" loading="lazy" decoding="async">
+            <img class="services__image" src="https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?auto=format&fit=crop&w=900&h=1100&q=75"
+                 srcset="https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?auto=format&fit=crop&w=450&h=550&q=75 450w,
+                         https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?auto=format&fit=crop&w=600&h=733&q=75 600w,
+                         https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?auto=format&fit=crop&w=900&h=1100&q=75 900w"
+                 sizes="(min-width: 64em) 27rem, (min-width: 48em) 20rem, 90vw"
+                 alt="A roofer repairing a clay tile roof" width="900" height="1100" loading="lazy" decoding="async">
             <figcaption class="services__stat">
               <span><strong class="services__stat-value">3–5 days</strong><span class="services__stat-label">Typical repair turnaround</span></span>
               <span class="services__badge">Most requested</span>
             </figcaption>
           </figure>
           <figure class="services__slide" data-accordion-slide="replacement">
-            <img class="services__image" src="https://images.unsplash.com/photo-1763665814485-a0a1b6f51ed7?auto=format&fit=crop&w=900&h=1100&q=75" alt="A roofing crew installing a new roof on a house" width="900" height="1100" loading="lazy" decoding="async">
+            <img class="services__image" src="https://images.unsplash.com/photo-1763665814485-a0a1b6f51ed7?auto=format&fit=crop&w=900&h=1100&q=75"
+                 srcset="https://images.unsplash.com/photo-1763665814485-a0a1b6f51ed7?auto=format&fit=crop&w=450&h=550&q=75 450w,
+                         https://images.unsplash.com/photo-1763665814485-a0a1b6f51ed7?auto=format&fit=crop&w=600&h=733&q=75 600w,
+                         https://images.unsplash.com/photo-1763665814485-a0a1b6f51ed7?auto=format&fit=crop&w=900&h=1100&q=75 900w"
+                 sizes="(min-width: 64em) 27rem, (min-width: 48em) 20rem, 90vw"
+                 alt="A roofing crew installing a new roof on a house" width="900" height="1100" loading="lazy" decoding="async">
             <figcaption class="services__stat">
               <span><strong class="services__stat-value">1–2 days</strong><span class="services__stat-label">Most full replacements</span></span>
               <span class="services__badge">Wind rated</span>
             </figcaption>
           </figure>
           <figure class="services__slide" data-accordion-slide="inspection">
-            <img class="services__image" src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=900&h=1100&q=75" alt="A roofer standing on a shingle roof during an inspection" width="900" height="1100" loading="lazy" decoding="async">
+            <img class="services__image" src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=900&h=1100&q=75"
+                 srcset="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=450&h=550&q=75 450w,
+                         https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=600&h=733&q=75 600w,
+                         https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=900&h=1100&q=75 900w"
+                 sizes="(min-width: 64em) 27rem, (min-width: 48em) 20rem, 90vw"
+                 alt="A roofer standing on a shingle roof during an inspection" width="900" height="1100" loading="lazy" decoding="async">
             <figcaption class="services__stat">
               <span><strong class="services__stat-value">48 hours</strong><span class="services__stat-label">To book a free inspection</span></span>
               <span class="services__badge">Free</span>
             </figcaption>
           </figure>
           <figure class="services__slide" data-accordion-slide="storm">
-            <img class="services__image" src="https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?auto=format&fit=crop&w=900&h=1100&q=75" alt="Two roofers repairing a damaged roof under a clear sky" width="900" height="1100" loading="lazy" decoding="async">
+            <img class="services__image" src="https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?auto=format&fit=crop&w=900&h=1100&q=75"
+                 srcset="https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?auto=format&fit=crop&w=450&h=550&q=75 450w,
+                         https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?auto=format&fit=crop&w=600&h=733&q=75 600w,
+                         https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?auto=format&fit=crop&w=900&h=1100&q=75 900w"
+                 sizes="(min-width: 64em) 27rem, (min-width: 48em) 20rem, 90vw"
+                 alt="Two roofers repairing a damaged roof under a clear sky" width="900" height="1100" loading="lazy" decoding="async">
             <figcaption class="services__stat">
               <span><strong class="services__stat-value">Same day</strong><span class="services__stat-label">Emergency tarping</span></span>
               <span class="services__badge">24/7</span>
