@@ -8,8 +8,8 @@
    3. Base elements
    4. Layout utilities
    5. Accessibility helpers
-   6. Components (added per feature)
-   7. Sections (added per feature)
+   6. Components
+   7. Sections
    8. Reduced motion
    ========================================================================== */
 
@@ -2767,7 +2767,6 @@ a.contact-card:hover {
   background-size: 100% 1px;
 }
 
-/* Big faded wordmark, sized to roughly fill the frame width */
 /* Inline SVG: the viewBox is 6.1em wide by 0.85em tall at a 1000-unit font size,
    so width = 6.1 x the old clamp(2rem, 14.2vw, 13rem) type size */
 .site-footer__wordmark {

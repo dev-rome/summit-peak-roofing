@@ -1,4 +1,3 @@
-# Netlify configuration for Summit Peak Roofing
 # Plain static site: no build step, the repo root is published as-is.
 
 [build]
