@@ -2768,17 +2768,19 @@ a.contact-card:hover {
 }
 
 /* Big faded wordmark, sized to roughly fill the frame width */
+/* Inline SVG: the viewBox is 6.1em wide by 0.85em tall at a 1000-unit font size,
+   so width = 6.1 x the old clamp(2rem, 14.2vw, 13rem) type size */
 .site-footer__wordmark {
-  margin-top: var(--space-12);
-  color: rgb(255 255 255 / 0.08);
+  display: block;
+  width: min(86.6vw, 79.3rem);
+  height: auto;
+  margin: var(--space-12) auto 0;
+  overflow: visible;
+  fill: rgb(255 255 255 / 0.08);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 14.2vw, 13rem);
+  font-size: 1000px;
   font-weight: var(--fw-semibold);
-  letter-spacing: -0.05em;
-  line-height: 0.85;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
+  letter-spacing: -50px;
   user-select: none;
 }
 
