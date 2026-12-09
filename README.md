@@ -62,7 +62,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - [x] Contact form with validation
 - [x] Footer
 - [x] Animations and reduced motion
-- [ ] SEO, schema markup and performance pass
+- [x] SEO, schema markup and performance pass
 - [ ] Accessibility audit and cross-device QA
 - [ ] Deploy
 
