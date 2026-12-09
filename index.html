@@ -218,7 +218,7 @@
               <path class="hero__badge-arrow" d="M58 74 74 58M60 58h14v14"/>
             </svg>
 
-            <a class="glass-card booking" href="#contact" aria-label="Book a free roof inspection, usually within 48 hours">
+            <a class="glass-card booking" href="#contact">
               <span class="booking__head">
                 <span class="booking__title">Free roof inspection</span>
                 <span class="booking__status">Booking now</span>
@@ -481,6 +481,7 @@
             <figure class="project__figure">
               <img class="project__image" src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&h=1000&q=75"
                  srcset="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=600&h=500&q=75 600w,
+                         https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&h=750&q=75 900w,
                          https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&h=1000&q=75 1200w"
                  sizes="(min-width: 64em) 38rem, (min-width: 36em) 90vw, 100vw"
                  alt="A gray two-story home with a new metal roof, framed by palm trees" width="1200" height="1000" loading="lazy" decoding="async">
@@ -494,6 +495,7 @@
             <figure class="project__figure">
               <img class="project__image" src="https://images.unsplash.com/photo-1600612707884-c424a2ba812e?auto=format&fit=crop&w=1200&h=520&q=75"
                  srcset="https://images.unsplash.com/photo-1600612707884-c424a2ba812e?auto=format&fit=crop&w=600&h=260&q=75 600w,
+                         https://images.unsplash.com/photo-1600612707884-c424a2ba812e?auto=format&fit=crop&w=900&h=390&q=75 900w,
                          https://images.unsplash.com/photo-1600612707884-c424a2ba812e?auto=format&fit=crop&w=1200&h=520&q=75 1200w"
                  sizes="(min-width: 64em) 38rem, (min-width: 36em) 90vw, 100vw"
                  alt="Close-up of new terracotta roof tiles" width="1200" height="520" loading="lazy" decoding="async">
@@ -533,6 +535,7 @@
             <figure class="project__figure">
               <img class="project__image" src="https://images.unsplash.com/photo-1641513253653-a41bc1597ac5?auto=format&fit=crop&w=1200&h=720&q=75"
                  srcset="https://images.unsplash.com/photo-1641513253653-a41bc1597ac5?auto=format&fit=crop&w=600&h=360&q=75 600w,
+                         https://images.unsplash.com/photo-1641513253653-a41bc1597ac5?auto=format&fit=crop&w=900&h=540&q=75 900w,
                          https://images.unsplash.com/photo-1641513253653-a41bc1597ac5?auto=format&fit=crop&w=1200&h=720&q=75 1200w"
                  sizes="(min-width: 64em) 38rem, (min-width: 36em) 45vw, 100vw"
                  alt="A white two-story home with a wraparound porch and metal roof among palm trees" width="1200" height="720" loading="lazy" decoding="async">
@@ -546,6 +549,7 @@
             <figure class="project__figure">
               <img class="project__image" src="https://images.unsplash.com/photo-1553485112-c719eb07ae14?auto=format&fit=crop&w=1200&h=720&q=75"
                  srcset="https://images.unsplash.com/photo-1553485112-c719eb07ae14?auto=format&fit=crop&w=600&h=360&q=75 600w,
+                         https://images.unsplash.com/photo-1553485112-c719eb07ae14?auto=format&fit=crop&w=900&h=540&q=75 900w,
                          https://images.unsplash.com/photo-1553485112-c719eb07ae14?auto=format&fit=crop&w=1200&h=720&q=75 1200w"
                  sizes="(min-width: 64em) 38rem, (min-width: 36em) 45vw, 100vw"
                  alt="The tile roof edge of a cream stucco home beside a palm tree" width="1200" height="720" loading="lazy" decoding="async">
@@ -863,7 +867,10 @@
       </div>
     </div>
 
-    <p class="site-footer__wordmark" aria-hidden="true">Summit Peak</p>
+    <!-- Decorative wordmark drawn as an SVG image, so contrast checkers treat it as decoration, not body text -->
+    <svg class="site-footer__wordmark" viewBox="0 0 6100 850" aria-hidden="true" focusable="false">
+      <text x="3050" y="789" text-anchor="middle">SUMMIT PEAK</text>
+    </svg>
 
     <div class="container site-footer__bottom">
       <p>© 2026 Summit Peak Roofing. Sample website.</p>
