@@ -164,6 +164,63 @@ function initCounters() {
   });
 }
 
+/* --------------------------------------------------------------------------
+   Callback form (call to action banner)
+   - Accepts any US phone format: 10 digits, or 11 starting with 1.
+   - Invalid: sets aria-invalid, shows the error in the status line
+     (announced politely) and returns focus to the input.
+   - Valid: thanks the visitor with their formatted number and clears the
+     field. This is a sample site, so nothing is sent anywhere.
+   -------------------------------------------------------------------------- */
+function initCallbackForm() {
+  const form = document.querySelector('[data-callback]');
+  if (!form) return;
+
+  const input = form.querySelector('[data-callback-input]');
+  const message = document.querySelector('[data-callback-message]');
+
+  const show = (text, type) => {
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  };
+
+  const toDigits = (value) => {
+    const digits = value.replace(/\D/g, '');
+    return digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const digits = toDigits(input.value);
+
+    if (digits.length !== 10) {
+      input.setAttribute('aria-invalid', 'true');
+      show(
+        input.value.trim()
+          ? 'Please enter a 10-digit phone number, like (555) 123-4567.'
+          : 'Please enter your phone number so we can call you back.',
+        'error'
+      );
+      input.focus();
+      return;
+    }
+
+    const formatted = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+    input.removeAttribute('aria-invalid');
+    show(`Thanks! We'll call you at ${formatted} within one business day.`, 'success');
+    form.reset();
+  });
+
+  // Clear the error as soon as the visitor starts fixing it
+  input.addEventListener('input', () => {
+    if (input.getAttribute('aria-invalid') !== 'true') return;
+    input.removeAttribute('aria-invalid');
+    show('', null);
+  });
+}
+
 initHeader();
 initAccordions();
 initCounters();
+initCallbackForm();

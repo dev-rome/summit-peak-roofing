@@ -58,7 +58,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - [x] Testimonials
 - [x] Process
 - [x] Service areas
-- [ ] Call to action banner
+- [x] Call to action banner
 - [ ] Contact form with validation
 - [ ] Footer
 - [ ] Animations and reduced motion
