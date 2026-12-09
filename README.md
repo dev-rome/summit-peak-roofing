@@ -60,7 +60,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - [x] Service areas
 - [x] Call to action banner
 - [x] Contact form with validation
-- [ ] Footer
+- [x] Footer
 - [ ] Animations and reduced motion
 - [ ] SEO, schema markup and performance pass
 - [ ] Accessibility audit and cross-device QA

@@ -2684,6 +2684,123 @@ a.contact-card:hover {
   }
 }
 
+/* --------------------------------------------------------------------------
+   7.11 Footer
+   Dark rounded frame with brand, quick links, contact and hours, a large
+   faded "SUMMIT PEAK" wordmark (decorative, hidden from screen readers)
+   and a bottom bar with the copyright and a back-to-top link.
+   Layout: brand on top with two columns below on phones, brand plus three
+   columns from 768px, one row of four from 1024px.
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  margin: 0 var(--frame-inset) var(--frame-inset);
+  padding-top: clamp(3.5rem, 2.6rem + 3.8vw, 5rem); /* 56 -> 80 */
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-ink);
+  color: var(--color-on-dark-mute);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-areas:
+    "brand   brand"
+    "links   hours"
+    "contact contact";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10) var(--space-6);
+}
+
+.site-footer__brand { grid-area: brand; }
+.site-footer__col--links { grid-area: links; }
+.site-footer__col--contact { grid-area: contact; }
+.site-footer__col--hours { grid-area: hours; }
+
+.site-footer .logo {
+  color: var(--color-on-dark);
+}
+
+.site-footer__about {
+  max-width: 20rem;
+  margin-top: var(--space-4);
+}
+
+.site-footer__heading {
+  color: var(--color-on-dark);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  letter-spacing: normal;
+  line-height: var(--lh-snug);
+}
+
+.site-footer__list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-style: normal; /* <address> is italic by default */
+}
+
+/* Links: white on hover with an underline that slides in */
+.site-footer__link {
+  justify-self: start;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-size var(--dur-base) var(--ease-out);
+}
+
+.site-footer__link:hover {
+  color: var(--color-on-dark);
+  background-size: 100% 1px;
+}
+
+/* Big faded wordmark, sized to roughly fill the frame width */
+.site-footer__wordmark {
+  margin-top: var(--space-12);
+  color: rgb(255 255 255 / 0.08);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 14.2vw, 13rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-6);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-on-dark-line);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 48em) {
+  .site-footer__grid {
+    grid-template-areas:
+      "brand brand   brand"
+      "links contact hours";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .site-footer__grid {
+    grid-template-areas: "brand links contact hours";
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1.3fr) minmax(0, 0.8fr);
+    gap: var(--space-10);
+  }
+}
+
 /* ==========================================================================
    8. Reduced motion
    Respect the user's OS setting: effectively disable animation and
