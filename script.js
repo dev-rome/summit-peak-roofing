@@ -165,8 +165,19 @@ function initCounters() {
 }
 
 /* --------------------------------------------------------------------------
+   Phone helpers (shared by both forms)
+   - Accepts any US format: 10 digits, or 11 starting with 1.
+   -------------------------------------------------------------------------- */
+const toPhoneDigits = (value) => {
+  const digits = value.replace(/\D/g, '');
+  return digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+};
+
+const formatPhone = (digits) =>
+  `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+
+/* --------------------------------------------------------------------------
    Callback form (call to action banner)
-   - Accepts any US phone format: 10 digits, or 11 starting with 1.
    - Invalid: sets aria-invalid, shows the error in the status line
      (announced politely) and returns focus to the input.
    - Valid: thanks the visitor with their formatted number and clears the
@@ -185,14 +196,9 @@ function initCallbackForm() {
     message.classList.toggle('is-success', type === 'success');
   };
 
-  const toDigits = (value) => {
-    const digits = value.replace(/\D/g, '');
-    return digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
-  };
-
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const digits = toDigits(input.value);
+    const digits = toPhoneDigits(input.value);
 
     if (digits.length !== 10) {
       input.setAttribute('aria-invalid', 'true');
@@ -206,9 +212,8 @@ function initCallbackForm() {
       return;
     }
 
-    const formatted = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
     input.removeAttribute('aria-invalid');
-    show(`Thanks! We'll call you at ${formatted} within one business day.`, 'success');
+    show(`Thanks! We'll call you at ${formatPhone(digits)} within one business day.`, 'success');
     form.reset();
   });
 
@@ -220,7 +225,83 @@ function initCallbackForm() {
   });
 }
 
+/* --------------------------------------------------------------------------
+   Quote request form (contact section)
+   - Each rule returns an error message, or '' when the value is fine.
+   - Submit: checks every field, shows each error under its field
+     (linked with aria-describedby) and moves focus to the first problem.
+   - A field is re-checked when the visitor leaves it, once they've typed
+     in it or tried to submit, and live while they fix an error.
+   - Valid: shows a thank-you box, moves focus to it so screen readers
+     read it, and clears the form. Nothing is sent: this is a sample site.
+   -------------------------------------------------------------------------- */
+function initQuoteForm() {
+  const form = document.querySelector('[data-quote-form]');
+  if (!form) return;
+
+  const status = form.querySelector('[data-quote-status]');
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const rules = {
+    name: (v) => (v.length >= 2 ? '' : 'Please enter your name.'),
+    phone: (v) => {
+      if (!v) return 'Please enter your phone number.';
+      return toPhoneDigits(v).length === 10 ? '' : 'Please enter a 10-digit phone number, like (555) 123-4567.';
+    },
+    email: (v) => {
+      if (!v) return 'Please enter your email address.';
+      return EMAIL.test(v) ? '' : 'Please enter a valid email address, like you@example.com.';
+    },
+    service: (v) => (v ? '' : 'Please choose a service.'),
+    address: (v) => (v.length >= 5 ? '' : 'Please enter the property address.'),
+  };
+
+  const fields = Object.keys(rules).map((name) => form.elements[name]);
+  let submitted = false;
+
+  // Show or clear one field's error. Returns true when the field is valid.
+  const check = (field) => {
+    const error = rules[field.name](field.value.trim());
+    const slot = form.querySelector(`[data-error-for="${field.id}"]`);
+    slot.textContent = error;
+    if (error) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !error;
+  };
+
+  fields.forEach((field) => {
+    field.addEventListener('blur', () => {
+      if (submitted || field.value.trim()) check(field);
+    });
+    const live = () => {
+      if (field.getAttribute('aria-invalid') === 'true') check(field);
+    };
+    field.addEventListener('input', live);
+    field.addEventListener('change', live);
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitted = true;
+    status.textContent = '';
+
+    const invalid = fields.filter((field) => !check(field));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
+    }
+
+    const firstName = form.elements.name.value.trim().split(/\s+/)[0];
+    const phone = formatPhone(toPhoneDigits(form.elements.phone.value));
+    status.textContent = `Thanks, ${firstName}! Your request is in. We'll call you at ${phone} within one business day.`;
+    form.reset();
+    submitted = false;
+    status.focus();
+  });
+}
+
 initHeader();
 initAccordions();
 initCounters();
 initCallbackForm();
+initQuoteForm();
