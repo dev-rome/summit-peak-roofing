@@ -175,7 +175,7 @@
     <!-- ============ SERVICES ============ -->
     <section class="section section--framed section--paper services" id="services" aria-labelledby="services-title">
       <div class="container services__inner">
-        <div class="services__intro">
+        <div class="services__intro" data-reveal>
           <div>
             <p class="eyebrow eyebrow--solid">Our services</p>
             <h2 class="services__title" id="services-title">Every roof job, done right.</h2>
@@ -188,7 +188,7 @@
         </div>
 
         <!-- Accordion: heading > button pattern. Panels stay visible if JavaScript is off. -->
-        <div class="services__list" data-accordion>
+        <div class="services__list" data-accordion data-reveal-stagger>
           <div class="service">
             <h3 class="service__heading">
               <button class="service__trigger" type="button" id="service-repair-btn" aria-expanded="true" aria-controls="service-repair" data-accordion-trigger="repair">
@@ -263,7 +263,7 @@
         </div>
 
         <!-- Photo and key stat for the open service. Inactive slides are hidden from screen readers. -->
-        <div class="services__media">
+        <div class="services__media" data-reveal>
           <figure class="services__slide is-active" data-accordion-slide="repair">
             <img class="services__image" src="https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?auto=format&fit=crop&w=900&h=1100&q=75" alt="A roofer repairing a clay tile roof" width="900" height="1100" loading="lazy" decoding="async">
             <figcaption class="services__stat">
@@ -299,7 +299,7 @@
     <!-- ============ WHY CHOOSE US ============ -->
     <section class="section why" id="why-us" aria-labelledby="why-title">
       <div class="container why__inner">
-        <div class="why__media">
+        <div class="why__media" data-reveal>
           <div class="why__photo">
             <img src="https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=900&h=900&q=75"
                  srcset="https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=600&h=600&q=75 600w,
@@ -321,7 +321,7 @@
           </p>
         </div>
 
-        <div class="why__content">
+        <div class="why__content" data-reveal>
           <p class="eyebrow">Why Summit Peak</p>
           <h2 class="why__title" id="why-title">Your partner for a roof that <span class="why__title-soft">outlasts the storms.</span></h2>
           <p class="why__lead">We've built our name one roof and one neighbor at a time. Here's what every Summit Peak project includes.</p>
@@ -367,7 +367,7 @@
     <!-- ============ RECENT PROJECTS ============ -->
     <section class="section projects" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="projects__head">
+        <div class="projects__head" data-reveal>
           <div>
             <p class="eyebrow">Recent projects</p>
             <h2 class="projects__title" id="projects-title">Our work speaks <span class="projects__title-soft">for itself.</span></h2>
@@ -378,7 +378,7 @@
           </a>
         </div>
 
-        <ul class="projects__grid" role="list">
+        <ul class="projects__grid" role="list" data-reveal-stagger>
           <li class="project project--feature">
             <figure class="project__figure">
               <img class="project__image" src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&h=1000&q=75"
@@ -464,12 +464,12 @@
     <!-- ============ TESTIMONIALS ============ -->
     <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
-        <div class="reviews__head">
+        <div class="reviews__head" data-reveal>
           <p class="eyebrow">Real stories</p>
           <h2 class="reviews__title" id="reviews-title">Neighbors who'd hire us again.</h2>
         </div>
 
-        <div class="reviews__grid">
+        <div class="reviews__grid" data-reveal-stagger>
           <!-- Featured review over a customer photo -->
           <figure class="review review--featured">
             <img class="review__photo" src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&w=800&h=1000&q=75"
@@ -541,7 +541,7 @@
     <!-- ============ PROCESS ============ -->
     <section class="section section--framed section--dark process" id="process" aria-labelledby="process-title">
       <div class="container">
-        <div class="process__head">
+        <div class="process__head" data-reveal>
           <div>
             <p class="eyebrow eyebrow--on-dark">How it works</p>
             <h2 class="process__title" id="process-title">Four steps to a <span class="process__accent">better roof.</span></h2>
@@ -550,7 +550,7 @@
         </div>
 
         <!-- The big numbers are decorative; each heading carries "Step N:" for screen readers -->
-        <ol class="process__steps" role="list">
+        <ol class="process__steps" role="list" data-reveal-stagger>
           <li class="step">
             <span class="step__number" aria-hidden="true">01</span>
             <h3 class="step__title"><span class="sr-only">Step 1: </span>Free Inspection</h3>
@@ -578,14 +578,14 @@
     <!-- ============ SERVICE AREAS ============ -->
     <section class="section areas" id="service-areas" aria-labelledby="areas-title">
       <div class="container areas__inner">
-        <div class="areas__intro">
+        <div class="areas__intro" data-reveal>
           <p class="eyebrow">Service areas</p>
           <h2 class="areas__title" id="areas-title">Proudly roofing <span class="areas__title-soft">Tampa Bay.</span></h2>
           <p class="areas__lead">Based in Tampa and on call across Hillsborough and Pinellas counties. Most homes get an inspection within 48 hours, and storm emergencies are tarped the same day.</p>
         </div>
 
         <div class="areas__body">
-          <ul class="areas__list" role="list" aria-label="Towns we serve">
+          <ul class="areas__list" role="list" aria-label="Towns we serve" data-reveal-stagger>
             <li class="area"><svg class="icon area__icon" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>Tampa</li>
             <li class="area"><svg class="icon area__icon" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>St. Petersburg</li>
             <li class="area"><svg class="icon area__icon" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>Clearwater</li>
@@ -610,7 +610,7 @@
                    https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=2200&q=70 2200w"
            sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async">
       <div class="container">
-        <div class="cta__content">
+        <div class="cta__content" data-reveal>
           <h2 class="cta__title" id="cta-title">Need a roof inspection? <span class="cta__title-accent">Get your free estimate today.</span></h2>
           <p class="cta__lead">No cost, no obligation. Leave your number and we'll call you back within one business day.</p>
 
@@ -633,7 +633,7 @@
     <!-- ============ Contact ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__inner">
-        <div class="contact__intro">
+        <div class="contact__intro" data-reveal>
           <p class="eyebrow">Contact us</p>
           <h2 class="contact__title" id="contact-title">Let's talk about <span class="contact__title-soft">your roof.</span></h2>
           <p class="contact__lead">Tell us a little about your home and we'll reach out within one business day.</p>
@@ -670,7 +670,7 @@
           </ul>
         </div>
 
-        <div class="contact__panel">
+        <div class="contact__panel" data-reveal>
           <h3 class="contact__form-title" id="quote-title">Request a free quote</h3>
           <p class="contact__form-note">All fields are required unless marked optional.</p>
 

@@ -300,8 +300,44 @@ function initQuoteForm() {
   });
 }
 
+/* --------------------------------------------------------------------------
+   Scroll reveal
+   - Blocks marked [data-reveal], and every child of [data-reveal-stagger],
+     fade up once when they enter the screen (styles in 7.12).
+   - Blocks that enter in the same moment get a rising --reveal-i, so a
+     grid ripples in while a card scrolled in on its own shows at once.
+   - Skipped for reduced motion and without IntersectionObserver: then
+     .has-reveal is never added and nothing is hidden.
+   -------------------------------------------------------------------------- */
+function initReveal() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+  document.querySelectorAll('[data-reveal-stagger]').forEach((group) => {
+    Array.from(group.children).forEach((child) => child.setAttribute('data-reveal', ''));
+  });
+
+  const items = document.querySelectorAll('[data-reveal]');
+  if (!items.length) return;
+
+  const MAX_STEPS = 5;
+  const observer = new IntersectionObserver((entries) => {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .forEach((entry, index) => {
+        entry.target.style.setProperty('--reveal-i', Math.min(index, MAX_STEPS));
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  document.documentElement.classList.add('has-reveal');
+  items.forEach((el) => observer.observe(el));
+}
+
 initHeader();
 initAccordions();
 initCounters();
 initCallbackForm();
 initQuoteForm();
+initReveal();
